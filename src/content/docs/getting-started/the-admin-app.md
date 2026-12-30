@@ -125,10 +125,11 @@ a **Copy for support** block to paste into a support request
 ## What the bare hostname serves
 
 `https://<server hostname>/` is not the admin app and doesn't redirect to
-it: it serves a static Elpan splash page, and the server API under
+it: it serves a static splash page, and the server API under
 `/api/v1`, the same API as on the admin host. See
 [Server API](../integrations/server-api.md). The splash page, on the bare
-hostname and on every bare IP address of the server, shows the Elpan logo
-and a badge with the license's status; the signed statement behind it is
+hostname and on every bare IP address of the server, shows your name
+and logo from [**Appearance**](../operations/appearance.md), or Elpan's, and a
+badge with the license's status; the signed statement behind it is
 at `/.well-known/elpan/license`
 ([The public attestation](../operations/license.md#the-public-attestation)).

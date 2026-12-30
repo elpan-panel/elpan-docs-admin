@@ -143,8 +143,8 @@ limits, and you can still apply it.
 
 :::caution[Turning off its own hostnames moves its customers]
 With **Its own hostnames** off, the provider's customers go back to the
-server's account panel (by default `control.<server hostname>`) and a plain
-brand, and their zones are delegated back to the server's nameservers.
+server's account panel (by default `control.<server hostname>`), where they
+still see the provider's brand once signed in, and their zones are delegated back to the server's nameservers.
 Customers who were signing in at the provider's hostname must now sign in at
 the server's, their passkeys made there don't work at the server's, and
 their domains' delegation check reports the change; turning it back on moves

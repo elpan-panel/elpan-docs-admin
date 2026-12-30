@@ -27,7 +27,7 @@ The same API, with the same keys, also answers at
 `https://<server hostname>/api/v1/`: Apache proxies `/api/v1` on the bare
 hostname to the admin app. A URL in a response always names the admin host.
 Nothing else of the admin app is on the bare hostname; it serves a splash
-page at `/`, its favicons and logo, the license attestation at
+page at `/` with its images, the license attestation at
 `/.well-known/elpan/license`, and a 404 for everything else.
 
 The reference is on the admin host only, at `/api/docs` (**Integrations ›
@@ -104,6 +104,7 @@ scopes and the read-only default).
 | --- | --- |
 | `GET /api/v1/ping` | Who you are, as above. |
 | `GET`, `PATCH /api/v1/server` | The server and its settings: where its panels, database tools, name servers and SSH daemon are; the admin second-step policy, what the account "Can't sign in?" page offers, the account purge grace period, whether purges run automatically, whether account holders add and remove their own domains (`domainSelfServiceEnabled`, [Domain Claims](../accounts/domain-claims.md)), where the server's own mail is forwarded (`adminEmails`, a list that a PATCH replaces whole, [System mail](../mail/system-mail.md)). |
+| `GET`, `PATCH`, `DELETE /api/v1/server/theme` | The server's [theme](../operations/appearance.md#one-file-for-another-server): read it, change it, remove it. A PATCH takes the file's text in `theme`. |
 
 ### Accounts
 
@@ -135,7 +136,7 @@ What an account's AI cost in a month is `GET
 
 | Method and path | What |
 | --- | --- |
-| `/api/v1/providers`, `…/{name}` | The [hosting providers](../providers/index.md) and their allowances: list, create, view, change. Below one, its `suspension`, `termination`, staff `users`, `api-keys` and `mail-policy`. |
+| `/api/v1/providers`, `…/{name}` | The [hosting providers](../providers/index.md) and their allowances: list, create, view, change. Below one, its `suspension`, `termination`, staff `users`, `api-keys`, `mail-policy` and `theme`. |
 | `/api/v1/plans`, `…/{name}` | The [hosting plans](../accounts/hosting-plans.md), and `POST …/{name}/applications` to put accounts on one. |
 
 ### Hosts and mail addresses

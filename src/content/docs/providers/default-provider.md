@@ -101,11 +101,16 @@ a domain added to an existing service still need a server key.
 ## Your own customers' brand
 
 What your customers see is the default provider's white label, as for any
-provider's customers ([White label](./white-label.md)). Without one of its
-own, they see the product's brand, since the default provider's
-**Its customers see the product** is on
-([What its customers see](./white-label.md#its-customers-see-the-product)).
-To put your own name, logo and hostnames in front of them instead, set up
-the default provider's **Hostnames**, **Brand**, **Nameservers** and
-**Mail Sender** tabs; you can do it from the admin app or its staff from
-the provider panel.
+provider's customers ([White label](./white-label.md)). Its **Its customers
+see the product** is on, so without a brand of its own they see the server's
+name and logo from [**Appearance**](../operations/appearance.md), or the
+product's if you set none.
+
+If your customers may see the product's version and license on their About
+page, setting the server's brand is enough. To hide those, turn **Its
+customers see the product** off and set the brand on the default provider
+too, since the server's no longer reaches them then.
+
+Hostnames, nameservers and a mail sender of your own are on the default
+provider's tabs; you can set them up in the admin app, or its staff in the
+provider panel.

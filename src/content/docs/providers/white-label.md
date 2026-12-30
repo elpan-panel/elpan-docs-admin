@@ -15,8 +15,9 @@ each part on the same tab of the provider's page in the admin app.
 | Part | Tab | Needs |
 | --- | --- | --- |
 | Hostnames for the account panel, the sign-in pages and the database tools | **Hostnames** | **Its own hostnames** |
-| Name, logo, wordmark, footer and theme | **Brand** | A sign-in hostname |
+| Name, logo, wordmark and look | **Brand** | Nothing |
 | Support contact and help link | **Brand** | Nothing |
+| Footer of the sign-in pages | **Brand** | A **Sign-in pages** hostname |
 | Private nameservers | **Nameservers** | **Its own hostnames** |
 | The sender of its customers' system mail | **Mail Sender** | Nothing |
 
@@ -30,13 +31,21 @@ several servers, and on these docs, see the
 Without anything set up, a provider's customers sign in at the server's
 account panel, by default `control.<server hostname>`, and see a plain brand
 once signed in: "Control Panel", a neutral mark, no logo. When **Its
-customers see the product** is on, they see the product's brand instead.
-Your own brand is never shown to them.
+customers see the product** is on, they see the server's brand instead, or
+the product's if the server has none. The colors, corners and fonts are the
+[server's](../operations/appearance.md) either way.
+
+:::caution[Set up the hostname before the first account]
+The server's account panel can't tell whose customer is coming until they
+sign in, so its sign-in page has the server's name and logo for everyone. A
+provider whose customers shouldn't learn your name needs its **Control
+panel** hostname in use before they first sign in.
+:::
 
 With the provider's white label in place:
 
 - **The account panel and its sign-in pages** are on the provider's
-  hostnames, under its name, logo and theme.
+  hostnames, under its name, logo and look.
 - **The About page** shows the provider's brand, support contact and help
   link, and no product name, version, server hostname or license unless
   its customers see the product.
@@ -64,23 +73,23 @@ provider's **Overview** tab (`provider edit <name>
 --customers-see-product[=off]`), is yours to set; its staff neither see
 nor change it. On, the provider's customers see:
 
-- the product's brand, its name and logo, on their panel, in the mail the
-  panel sends them and in their authenticator app, where the provider has
-  no brand name of its own;
+- the [server's name and logo](../operations/appearance.md), or the
+  product's if you set none, on their panel, in the mail the panel sends them
+  and in their authenticator app, where the provider has no brand name of its
+  own;
 - the product's version, the server's hostname and the license on their
   About page, whatever the brand.
 
 Off, they see none of it: a plain brand until the provider sets its own.
-It is on for the default provider, so your own customers see the product
-until you give them a brand of yours, and off for every other provider; a
-new provider has it off. An authenticator app set up before a change keeps
+It is on for the default provider, so your own customers see the brand you
+set in **Appearance**, and off for every other provider; a new provider has
+it off. An authenticator app set up before a change keeps
 the name it was given.
 
 ## Hostnames
 
 The provider adds one hostname per purpose: **Control panel**, **Sign-in
-and brand**, **phpMyAdmin**, **Adminer**. A name is used only after two
-checks:
+pages**, **phpMyAdmin**, **Adminer**. A name is used only after two checks:
 
 1. **It is the provider's**: the name is inside a domain that one of the
    provider's own accounts holds on this server; otherwise the TXT record
@@ -130,11 +139,17 @@ and its own **Hostnames** page say how many of its accounts have passkeys.
 
 ## Brand
 
-The brand's name, logos (light and dark), wordmarks, footer and theme
-belong to the provider's sign-in service, so the provider sets them once
-its **Sign-in and brand** hostname is in use. The support contact and the
-help link need no hostname: they show on the customers' About page, and
-the help link in their menu, as soon as they are set.
+The provider's brand works without a hostname of its own: its customers see
+it on the server's account panel once they are signed in, and in their mail.
+
+The name with its images and the look [fall back to the server's
+separately](../operations/appearance.md#when-a-provider-has-its-own). Images
+without a name don't show.
+
+You can carry the name, images and look from one provider or server to
+another [as one
+file](../operations/appearance.md#one-file-for-another-server). The footer,
+the support contact and the help link are not in it.
 
 **Language of new accounts**, on the same tab, is the language a new account
 of the provider starts in. The provider can give one account another when it
@@ -193,7 +208,9 @@ provider's staff are told on their devices when that happens.
   consequences above. You add them there as its staff do.
 - **Its own hostnames** off ([Allowance and
   permissions](./allowance.md#the-permissions)) stops the provider's
-  hostnames, nameservers and brand being used, and keeps it from adding
-  more, without removing them: turned on again, they come back as they
-  were.
+  hostnames and nameservers being used, and keeps it from adding more,
+  without removing them: turned on again, they come back as they were. Its
+  brand stays in use; only the footer goes with the sign-in hostname.
+- **`elpanctl provider theme reset <name>`** removes its name, images and
+  look at once.
 - **Terminating the provider** removes them all, with their certificates.

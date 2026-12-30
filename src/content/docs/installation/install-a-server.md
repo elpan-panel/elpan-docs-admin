@@ -264,7 +264,7 @@ command.
   default at `https://control.<server hostname>/`, with the server's
   [default provider](../providers/default-provider.md) ready for your accounts.
 - **A splash page** on the bare server hostname. The bare hostname is not
-  the admin app; it serves a static Elpan page and the server API.
+  the admin app; it serves a static page and the server API.
 - **Elpan's resolver** (`10.91.3.53`) as the system resolver while it runs:
   [The system resolver](../operations/host-system.md#the-system-resolver).
 - **The sizing profile.** The admin app's home page shows which profile the
