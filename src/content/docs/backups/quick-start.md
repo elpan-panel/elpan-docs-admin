@@ -1,0 +1,157 @@
+---
+title: Quick start
+description: "From an empty S3 bucket to backups that run by themselves: a bucket with one key that can't delete and one that can, the backup location with elpanctl, and the maintenance command on another machine."
+sidebar:
+  order: 1
+---
+
+Three steps: a bucket with two keys, the backup location on the server, and
+a daily job on another machine that removes expired snapshots.
+
+The server gets a key that can't delete, so an attacker who takes it over
+can't delete your backups. The key that can delete stays on the other
+machine.
+
+## Create an S3 bucket
+
+Any S3-compatible storage will do, if it can make a key that can't delete.
+The policies below are in AWS's format.
+
+1. Create a private bucket for the backups, and turn on **versioning**. A key
+   that can't delete can still overwrite an object, and versioning keeps the
+   version before it.
+2. Add a lifecycle rule that deletes noncurrent versions after 30 days, so
+   that the space of removed snapshots comes back.
+3. Create two users, or whatever your storage calls the owner of a key, each
+   with its own access key and one of these policies.
+
+### The server's key: without delete
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::<bucket>"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::<bucket>/*"
+    }
+  ]
+}
+```
+
+### The maintenance key: with delete
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::<bucket>"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::<bucket>/*"
+    }
+  ]
+}
+```
+
+It has no `s3:DeleteObjectVersion`, so even this key can't remove the older
+versions. Only the lifecycle rule does.
+
+## Set up the server with elpanctl
+
+On the server, as root:
+
+1. Add the location, with the key that **can't** delete. The command asks for
+   the key's secret:
+
+   ```
+   elpanctl backup location create rustic "Main backups" \
+     --param uri=https://<endpoint>/<bucket>/<path> \
+     --param accessKeyId=<server-access-key-id> \
+     --param accessKeySecret=- \
+     --set-active
+   ```
+
+   On AWS, the endpoint is the one of the bucket's region, e.g.
+   `s3.eu-central-1.amazonaws.com`. The path keeps this server's backups
+   apart from anything else in the bucket, e.g. `srv1`.
+
+2. Save the recovery kit, with the `<id>` that the first command printed:
+
+   ```
+   (umask 077; elpanctl backup location export-recovery-kit <id> --format=json > recovery-kit.json)
+   ```
+
+   Move the file to a password manager or an offline vault, together with
+   the key's secret, which it leaves out.
+
+   :::danger[Without the encryption password, the backups can't be read]
+   The panel made the password when it created the location. The kit has it.
+   If the server is lost and nobody has the kit or the password, the backups
+   are lost too.
+   :::
+
+3. Backups now start on [their schedule](what-is-backed-up.md). To start the
+   first ones at once:
+
+   ```
+   elpanctl backup run
+   ```
+
+## Run the maintenance off the server
+
+The server never deletes a snapshot. Another machine does: any one that has
+Docker or Podman and reaches the bucket. With Podman, write `podman` for
+`docker` below.
+
+1. On the **server**, print the env file and the commands:
+
+   ```
+   elpanctl backup location maintenance-command --include-secrets
+   ```
+
+   `--include-secrets` puts the location's encryption password in the env
+   file.
+
+2. On the **other machine**, save the env file as
+   `/root/elpan-backup-maint.env` with mode `0600`. Replace
+   `<MAINTENANCE_ACCESS_KEY>` and `<MAINTENANCE_SECRET_KEY>` with the key
+   that **can** delete. Don't put that key on the server.
+
+3. Try it. `status` changes nothing, and shows how many snapshots the server
+   has made:
+
+   ```
+   docker run --rm --env-file /root/elpan-backup-maint.env \
+     -v elpan-backup-maint-cache:/cache \
+     ghcr.io/elpan-panel/elpan-backup-maint:1 status
+   ```
+
+4. Add the two jobs to root's crontab there: `expire` removes expired
+   snapshots every day, and `prune` frees their space every week.
+
+   ```
+   15 5 * * * docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 expire
+   45 5 * * 0 docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 prune
+   ```
+
+If the jobs stop, no backup is lost, but the bucket keeps growing. The
+location's page in the admin app and
+[`elpan-check`](../operations/check-the-server.md) warn you about it.
+
+## Next
+
+- [Try a restore](restore.md#download-a-snapshot) before you need one.
+- [Backup locations](locations.md) and [Retention and
+  pruning](retention-and-pruning.md) have the details of each step.

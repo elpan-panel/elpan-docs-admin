@@ -1,0 +1,55 @@
+---
+title: Backups
+description: "How the server backs up every account's files, databases and mailboxes, its own database, and its system files into one encrypted backup location, and where to manage it."
+sidebar:
+  order: 0
+---
+
+
+The server backs up *assets* on a schedule, into one encrypted *backup
+location* in S3-compatible object storage. An asset is an account's home
+directory, a database, a mailbox, the panel's own database, or the server's
+system files; a *snapshot* is one complete copy of an asset at one moment.
+
+Nothing is backed up until you add a backup location and make it active.
+From then on the panel creates an asset for each new home directory,
+database and mailbox, and backs each one up on its own interval, with no
+timer or cron job of yours. Removing old snapshots does need one, on
+another host: the server never deletes a backup
+([Retention and pruning](retention-and-pruning.md)).
+
+| Page | What it covers |
+| --- | --- |
+| [Quick start](quick-start.md) | The whole setup in three steps: the bucket and its two keys, the location, the maintenance on another machine. |
+| [Backup locations](locations.md) | The engine, the bucket and its key, the encryption password and the recovery kit, the active location. |
+| [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, the schedule, backing up by hand, deleted accounts. |
+| [Retention and pruning](retention-and-pruning.md) | How long a snapshot is kept, protecting the bucket from an attacker on the server, and the host that removes old snapshots. |
+| [Restore and recover](restore.md) | Restoring an asset in place, downloading a snapshot, and rebuilding a lost server with `elpan-restore`, which needs a free license slot first. |
+
+## Where to manage them
+
+- **Server → Backups** in the admin app: adding, attaching and editing
+  backup locations, and choosing the active one.
+- `elpanctl backup location` for the locations, `elpanctl backup asset` for
+  the assets and their snapshots, and `elpanctl backup run` to back up
+  everything that is due now.
+- The [server API](../integrations/server-api.md), under
+  `/api/v1/backup-locations` and the backup endpoints of an account, for
+  your own systems.
+
+Account holders see their own assets and snapshots in their panel, and
+back them up, restore or download them there:
+[Backups](docset:account/files/backups) in the account docs
+covers that side. They see each asset's interval and retention, but can't
+change them.
+
+The server's [telemetry](../operations/telemetry.md) reports the last
+successful run for each type of asset, the assets whose last run failed,
+and the assets more than a day overdue.
+
+:::danger[Keep the encryption password off the server]
+Every backup location is encrypted. If the server is lost, the snapshots
+can't be decrypted without the location's password. Store it, or the
+[recovery kit](locations.md#the-encryption-password-and-the-recovery-kit),
+somewhere other than the server as soon as the location is created.
+:::
