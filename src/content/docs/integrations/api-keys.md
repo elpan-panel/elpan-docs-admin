@@ -72,7 +72,7 @@ read-only key gets `403` from it.
 :::caution[The default is read-only]
 `server api-key create` grants `all:readonly` unless you pass `--scope`. A
 key for a system that creates accounts
-([Billing systems](./billing-systems.md)) is created with
+([Billing systems](docset:fleet/billing-systems)) is created with
 `--scope=all:readwrite`, or it fails at its first write.
 :::
 

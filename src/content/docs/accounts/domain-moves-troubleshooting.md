@@ -102,7 +102,7 @@ When the delegation has moved and the holder doesn't remove the copy, you
 can [remove the domain](./remove-a-domain.md) from their account. Removing
 it deletes the zone from this server's name servers, and never touches a
 zone at a DNS provider. When both servers are in one DNS cluster, a zone that
-[wasn't released](../dns-and-addresses/dns-cluster/move-a-servers-zones.md#a-zone-that-wasnt-released)
+[wasn't released](docset:fleet/dns-cluster/move-a-servers-zones#a-zone-that-wasnt-released)
 during the move is deleted for both, so release it first.
 
 A stand-in is kept current only while the holder runs `elpan-migrate

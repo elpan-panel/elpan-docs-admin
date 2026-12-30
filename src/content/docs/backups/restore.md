@@ -216,12 +216,12 @@ Review the recovery report printed at the end of `elpan-restore` and confirm
   ```
 
   If the command is missing, [install the
-  primary](../dns-and-addresses/dns-cluster/install-the-primary.md) first.
+  primary](docset:fleet/dns-cluster/install-the-primary) first.
   Delete the directory afterwards, since it has every zone's keys, and
-  [publish the zones again](../dns-and-addresses/dns-cluster/maintain-the-cluster.md#restore-the-primary)
+  [publish the zones again](docset:fleet/dns-cluster/maintain-the-cluster#restore-the-primary)
   on every server of the cluster.
 - **A secondary of a DNS cluster:** backups don't have it. [Add a
-  secondary](../dns-and-addresses/dns-cluster/add-a-secondary.md) on this
+  secondary](docset:fleet/dns-cluster/add-a-secondary) on this
   server again, give `dns1` or `dns2` to it, and remove the lost one on the
   primary's web page.
 - **Skipped assets:** if an account, database, or mailbox was created after

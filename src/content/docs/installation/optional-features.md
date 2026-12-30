@@ -133,7 +133,7 @@ to undo it.
 
 A server answers DNS for its domains itself, so when it is down they stop
 resolving, together with mail or sites they have elsewhere. A [DNS
-cluster](../dns-and-addresses/dns-cluster/index.md) answers from other
+cluster](docset:fleet/dns-cluster/) answers from other
 machines too. It is worth it when your domains use services outside the
 server, when you run several servers, or when a registry, such as `.de`'s,
 refuses two name servers at one address.
@@ -149,7 +149,7 @@ and one small machine at another provider with the secondary.
 
 Installing the packages changes nothing for your domains yet. The
 secondaries have to join the primary, and then you move each server's zones:
-[Set one up](../dns-and-addresses/dns-cluster/index.md#set-one-up) has the
+[Set one up](docset:fleet/dns-cluster/#set-one-up) has the
 order. Account holders see no difference.
 
 ## On another machine

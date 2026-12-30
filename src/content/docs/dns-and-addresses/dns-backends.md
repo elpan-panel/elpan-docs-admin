@@ -14,7 +14,7 @@ limits.
 
 Every zone that has expressed no preference uses the built-in one. For the
 server, you choose only which name servers those are: its own, or the
-secondaries of a [DNS cluster](dns-cluster/index.md). Which backend serves a zone is the zone's own choice, stored on
+secondaries of a [DNS cluster](docset:fleet/dns-cluster/). Which backend serves a zone is the zone's own choice, stored on
 the zone and made by its owner on the zone's **General** tab (the
 **Backend** card): a picker of the installed backends, then that backend's
 configuration form, which is verified against the provider before it is
@@ -38,7 +38,7 @@ appears in the **Backend** column of
 The PowerDNS the `elpan-dns` package runs, reached over a loopback control
 port. Its API key is the server's, not stored with the zone: a rotated key
 is picked up on the next connection. In a [DNS
-cluster](dns-cluster/index.md) the panel writes to the cluster's primary
+cluster](docset:fleet/dns-cluster/) the panel writes to the cluster's primary
 instead, and nothing about the zone changes. With neither, this backend isn't
 offered, and a zone left on it is [published
 nowhere](server-without-dns.md#remove-it). Everything in [How DNS publication

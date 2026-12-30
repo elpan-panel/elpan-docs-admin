@@ -10,7 +10,7 @@ its own name servers, in the background, a few seconds after each change.
 The panel holds what a zone *should* say, the name servers hold what it
 *does* say, and the gap between the two is where DNS problems live.
 
-In a [DNS cluster](dns-cluster/index.md), "its own name servers" are the
+In a [DNS cluster](docset:fleet/dns-cluster/), "its own name servers" are the
 cluster's: the panel publishes to the cluster's primary, and the secondaries
 on other machines answer. Everything else on this page is the same there.
 
@@ -22,7 +22,7 @@ own](server-without-dns.md), with its zones at DNS providers.
 The `elpan-dns` package runs PowerDNS in a container. The panel knows it as
 two **DNS Server** services on the server's own hosts, `dns1.<server
 hostname>` and `dns2.<server hostname>`. Both are this one machine, unless
-the server is in a [DNS cluster](dns-cluster/index.md). Every zone on the built-in
+the server is in a [DNS cluster](docset:fleet/dns-cluster/). Every zone on the built-in
 backend publishes those two as its NS records. The account holder gives the
 same two names to their registrar; the **Delegation** tab in their
 [DNS Records](docset:account/domains-and-services/dns-records#delegation)

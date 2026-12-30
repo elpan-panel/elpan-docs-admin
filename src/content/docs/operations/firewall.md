@@ -22,7 +22,7 @@ closes them. Don't run firewalld or ufw beside it.
 | 110, 143, 993, 995, 4190 TCP | Mail apps reading, and mail filters |
 | 21, 990, 2222 TCP and the passive range 49152–65534 | FTP, FTPS and SFTP, with `elpan-ftp` |
 | 51821, 51822 UDP | The tunnel of an [egress node](../mail/sending-from-another-address.md#an-egress-node), while there is one |
-| 51830 UDP | The secondaries of a [DNS cluster](../dns-and-addresses/dns-cluster/index.md), on its primary |
+| 51830 UDP | The secondaries of a [DNS cluster](docset:fleet/dns-cluster/), on its primary |
 
 `elpan-mail-plaintext-ports` and a telemetry collector that connects in
 open ports of their own while they are in use.

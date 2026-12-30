@@ -61,7 +61,7 @@ server's copy is activated. Where the giving server hosts the zone
 (built-in DNS), its name servers answer with a *stand-in*, a copy of the
 receiving server's records, until the holder changes the delegation at the
 registrar. When both servers are in one DNS cluster, the zone itself [changes
-hands](../dns-and-addresses/dns-cluster/move-a-servers-zones.md#move-a-domain-to-another-server-of-the-cluster),
+hands](docset:fleet/dns-cluster/move-a-servers-zones#move-a-domain-to-another-server-of-the-cluster),
 with its DNSSEC keys, and there is no stand-in. A zone this server signs can
 move only within its cluster.
 

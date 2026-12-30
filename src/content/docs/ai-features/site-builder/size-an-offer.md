@@ -72,7 +72,7 @@ allowance or the credits let through; the free questions come on top:
 
 The settings go on a [hosting plan](../../accounts/hosting-plans.md), on the
 account, or on your billing system's product
-([Billing systems](../../integrations/billing-systems.md#ai-site-builder)).
+([Billing systems](docset:fleet/billing-systems#ai-site-builder)).
 
 ## Two rules for an allowance
 

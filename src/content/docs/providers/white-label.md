@@ -146,7 +146,7 @@ language keeps it.
 The provider names two to four nameservers of its own, such as
 `ns1.bromo-hosting.test`. Each is answered by the server's DNS at the server's
 addresses, or in a [DNS
-cluster](../dns-and-addresses/dns-cluster/move-a-servers-zones.md#change-dns1-and-dns2-in-the-parent-zone)
+cluster](docset:fleet/dns-cluster/move-a-servers-zones#change-dns1-and-dns2-in-the-parent-zone)
 at those of one secondary: nothing new runs. From the second one in use,
 every zone of the provider's accounts publishes them as its NS records, with
 the first as its SOA's MNAME, and the zones change in the background.

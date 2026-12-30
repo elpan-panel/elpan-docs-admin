@@ -14,7 +14,7 @@ The groups' addresses are the server's public ones. The server hostname and
 the names below it (the panels, the mail servers, the name servers) resolve
 to the addresses of every group, and the server's SPF record, which every
 domain's includes, lists them all. In a [DNS
-cluster](dns-cluster/index.md) the name servers have their secondaries'
+cluster](docset:fleet/dns-cluster/) the name servers have their secondaries'
 addresses instead. A server needs at least one group before it can have an
 account.
 

@@ -129,7 +129,7 @@ of your accounts can't use the server as their name server.
 Both name servers are this one machine. A registry that asks for two different
 addresses, as DENIC does for `.de`, needs a second machine: a small one that
 answers DNS for the server too, in a [DNS
-cluster](../dns-and-addresses/dns-cluster/index.md). You can add it at any time
+cluster](docset:fleet/dns-cluster/). You can add it at any time
 after the install.
 
 A server on the tiny profile comes without a DNS service, so don't delegate

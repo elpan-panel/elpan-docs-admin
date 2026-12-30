@@ -91,7 +91,7 @@ longer reach it. Putting it back on the plan, or on another, gives it that
 plan's limits again. The same happens through the server API and a
 billing system: a WHMCS product on a plan sends only the plan's name, and
 a limit sent beside it takes the account off
-([Billing systems](../integrations/billing-systems.md#whmcs)).
+([Billing systems](docset:fleet/billing-systems#whmcs)).
 
 A move to another provider takes an account off a plan that the new one
 may not follow ([Suspend, terminate and

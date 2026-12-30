@@ -178,4 +178,4 @@ covers them and what happens when records don't arrive.
 On your side, the account appears on **Accounts**
 ([Accounts](../accounts/index.md)), and a billing system can create
 accounts the same way over the server API:
-[Billing systems](../integrations/billing-systems.md).
+[Billing systems](docset:fleet/billing-systems).

@@ -11,7 +11,8 @@ allocate hosting from an Elpan server as a provider, see the
 [provider docs](docset:provider/); if you host with an Elpan
 provider, the [account docs](docset:account/) are for you. If you run
 several servers, the [fleet manager docs](docset:fleet/) cover what they
-share.
+share. [DNS clusters](docset:fleet/dns-cluster/) and [billing
+systems](docset:fleet/billing-systems) are there too, for one server as well.
 
 ## Three ways in
 
@@ -71,7 +72,7 @@ happening across the server.
 | [Websites](./websites/index.mdx) | Web applications and deployments, git and Matrix servers, the firewall in front of websites, and which scripts websites run. |
 | [Database](./database/index.mdx) | The accounts' database servers: engine versions, limits, and what they are running. |
 | [AI features](./ai-features/index.mdx) | The AI models and their cost, the assistants, AI Site Builder, and connecting AI apps over MCP. |
-| [Integrations](./integrations/index.mdx) | The server API, webhooks, and billing systems. |
+| [Integrations](./integrations/index.mdx) | The server API and its keys, and webhooks. |
 | [Operations](./operations/index.mdx) | Updates, checks, the firewall, the license, and the rest of running the server. |
 
 Each page says where its screen is and names its commands.

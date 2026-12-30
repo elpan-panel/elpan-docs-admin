@@ -34,6 +34,26 @@ const brandDir = path.resolve(root, process.env.DOCS_BRAND || 'src/brand');
 const brand = (await import(pathToFileURL(path.join(brandDir, 'brand.mjs')).href)).default;
 const base = ('/' + (process.env.DOCS_BASE || '/').replace(/^\/+|\/+$/g, '') + '/').replace(/^\/\/$/, '/');
 
+// Pages that moved to the fleet manager docs. A site whose brand has no URL
+// for that set has nowhere to redirect to.
+const fleet = brand.docSets?.fleet?.replace(/\/?$/, '/');
+const movedToFleet = fleet
+  ? {
+      '/integrations/billing-systems': `${fleet}billing-systems/`,
+      '/dns-and-addresses/dns-cluster': `${fleet}dns-cluster/`,
+      ...Object.fromEntries(
+        [
+          'add-a-secondary',
+          'install-the-primary',
+          'maintain-the-cluster',
+          'monitor-the-cluster',
+          'move-a-servers-zones',
+          'when-something-fails',
+        ].map((page) => [`/dns-and-addresses/dns-cluster/${page}`, `${fleet}dns-cluster/${page}/`]),
+      ),
+    }
+  : {};
+
 // A brand's paths are relative to its directory.
 const fromBrand = (p) => (p ? path.join(brandDir, p) : p);
 const logo = brand.logo && {
@@ -70,6 +90,7 @@ export default defineConfig({
     '/site-builder': `${base}ai-features/site-builder/`,
     '/site-builder/preview-domain': `${base}ai-features/site-builder/preview-domain/`,
     '/site-builder/size-an-offer': `${base}ai-features/site-builder/size-an-offer/`,
+    ...movedToFleet,
   },
   markdown: {
     processor: satteri({

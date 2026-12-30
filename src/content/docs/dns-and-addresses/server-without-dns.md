@@ -19,9 +19,9 @@ zones nothing answers for.
 - **A DNS provider.** Each domain's records are published there by the panel,
   at a [backend](dns-backends.md) it can write to, or entered by hand. A new
   domain starts on **Manual update**, and its owner can move it to a provider.
-- **A [DNS cluster](dns-cluster/index.md).** The server needs no DNS service
+- **A [DNS cluster](docset:fleet/dns-cluster/).** The server needs no DNS service
   of its own there, and has the **Built-in** backend like any other.
-  [Joining without `elpan-dns`](dns-cluster/move-a-servers-zones.md#a-server-without-elpan-dns)
+  [Joining without `elpan-dns`](docset:fleet/dns-cluster/move-a-servers-zones#a-server-without-elpan-dns)
   has the order.
 - **This server after all.** [Add `elpan-dns`](#add-it).
 
@@ -86,7 +86,7 @@ are first: `elpanctl dns status --zones`.
    elpanctl dns status --zones
    ```
 
-2. **Move them**: into a [DNS cluster](dns-cluster/move-a-servers-zones.md), all
+2. **Move them**: into a [DNS cluster](docset:fleet/dns-cluster/move-a-servers-zones), all
    at once and with their DNSSEC keys, or each to another backend by its owner,
    and the server hostname's [by you](#the-zone-of-the-server-hostname). A
    domain with a DS record at its registrar needs that record removed before it

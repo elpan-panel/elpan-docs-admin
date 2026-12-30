@@ -118,4 +118,4 @@ hardening](optional-features.md#ssh-hardening)).
 Add the [optional features](optional-features.md) you left out of the
 install, such as virus scanning or a database engine. Then [create an
 account](../getting-started/create-an-account.md), or link a [billing
-system](../integrations/billing-systems.md) that does.
+system](docset:fleet/billing-systems) that does.

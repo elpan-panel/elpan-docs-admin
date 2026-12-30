@@ -76,6 +76,13 @@ staff on the default provider) lives in its own repository,
 the provider panel, provider API, white-label setup and provider WHMCS;
 cover only the server operator's side here in `docs/providers/`.
 
+### For fleet managers
+
+What several servers share is in `elpan-docs-fleet`
+(<https://elpan.io/docs/fleet/>). DNS clusters and billing systems are there
+in full, for one server too: link there with `docset:fleet/…`, and say here
+only what the operator of one server meets, such as a publication failure.
+
 ## Voice
 
 Write like an engineer explaining the panel to a colleague: plain, direct,

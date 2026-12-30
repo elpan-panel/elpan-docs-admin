@@ -93,7 +93,7 @@ Credits arrive as *grants*, each with its own expiry or none:
 | --- | --- |
 | **Starting credits** | The account's setting (**AI Site Builder starting credits (tokens)**, `--builder-starting-credit-tokens`), once. |
 | **Given** | You, by hand: `--source=manual`, the default. |
-| **Bought** | A top-up the holder paid for: `--source=top_up`, which a [billing system](../../integrations/billing-systems.md#ai-site-builder) sends. |
+| **Bought** | A top-up the holder paid for: `--source=top_up`, which a [billing system](docset:fleet/billing-systems#ai-site-builder) sends. |
 
 ```
 elpanctl account site-builder grant <username> 5000000

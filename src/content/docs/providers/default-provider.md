@@ -84,7 +84,7 @@ signed in as that staff user, make the key under **Settings** › **API Keys**
 with **Read and manage your accounts**. In WHMCS, the server's **Hostname**
 is then the provider panel's (by default `provider.<server hostname>`) and
 its **Access Hash** the key, `erpat_…` ([Billing
-systems](../integrations/billing-systems.md#a-key-of-the-default-provider)).
+systems](docset:fleet/billing-systems#a-key-of-the-default-provider)).
 
 | The key can | The key cannot |
 | --- | --- |
