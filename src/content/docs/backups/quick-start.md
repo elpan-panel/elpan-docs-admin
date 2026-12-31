@@ -20,6 +20,13 @@ two steps. It works with Wasabi, AWS, Ceph, SeaweedFS, RustFS, MinIO and
 others: [Compatible storage](compatible-storage.md) has the list, and what
 each needs first.
 
+If the maintenance host has used the image before, get the newest one first,
+as older ones don't have the wizard:
+
+```
+docker pull ghcr.io/elpan-panel/elpan-backup-maint:1
+```
+
 Run it on the maintenance host, as root:
 
 ```
