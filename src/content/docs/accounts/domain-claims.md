@@ -88,12 +88,13 @@ In short:
    first hour, every 30 minutes until the end of its first day, then every
    2 hours. A claim with no proof after 7 days expires.
 4. When a proof holds, the panel asks the name rules and the limit again,
-   and provisions the domain as **Add Domain** does. When this happens in the background, the holder
-   is told by mail in their system mailbox, whether the domain was added
-   or not.
+   and the worker provisions the domain as **Add Domain** does. The holder's
+   page follows it to the end. When it was the worker's own check that
+   found the proof, the holder is told by mail in their system mailbox,
+   whether the domain was added or not.
 
-A name below one of the account's own domains is added at once, without
-proof, and counts against the limit.
+A name below one of the account's own domains is added without proof, and
+counts against the limit.
 
 A [domain move](./domain-moves.md) from another server opens a claim of
 the same kind in the receiving account, asked by `transfer:<approval id>`.
@@ -108,11 +109,18 @@ on the server, newest first, filtered by state:
 | State | What it means |
 | --- | --- |
 | **Waiting for proof** | Open: checked on schedule and by **Check now**. |
-| **Verified** | A proof held and the domain is being provisioned. A claim left here was interrupted. |
+| **Verified** | A proof held and the worker is provisioning the domain, or was interrupted: see below. |
 | **Added** | The domain was added to the account. |
 | **Failed** | A proof held, but the domain couldn't be added. The claim says why. |
 | **Expired** | 7 days went by without proof. |
 | **Cancelled** | By the holder or by you. |
+
+A claim stays **Verified** when the worker stops in the middle, e.g. at a
+restart of the server. Within about 15 minutes the worker takes it up
+again, makes the services that are still missing, and tells the holder by
+mail how it ended. A claim that is still there after a day becomes
+**Failed**: look at the worker's log for what stops it, and at the domain,
+which may have only some of its services.
 
 A claim's page shows the account, the **Proof** that held (**TXT record**,
 **Name servers**, or **Below a domain of the account**), the token, who asked

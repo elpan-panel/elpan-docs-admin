@@ -22,7 +22,7 @@ Install the demo build only on a fresh, dedicated machine. Never install demo pa
   - `<server>` (for example, `server.demo.kerinci-data.test`), the server hostname for the landing page and the admin, provider and account panels;
   - `<demo-domain>` (for example, `tambora.demo.kerinci-data.test`), the seeded account's domain for the identity portal and webmail.
 - **An activation key** for an ordinary [license](license.md), as for any other server.
-- **Operator SSH addresses**: decide which IP addresses may reach TCP port 22 once the demo firewall is active.
+- **Your SSH addresses**: the IPv4 and IPv6 addresses or networks you administer the server from. The demo firewall refuses SSH from everywhere else.
 
 ## Install
 
@@ -35,10 +35,13 @@ curl -fsSL https://repo.elpan.io/install.sh | sudo bash -s -- \
   --demo \
   --hostname <server> \
   --ip-group <IPv4 address>,<IPv6 address> \
+  --demo-ssh-allow <your addresses> \
   --license <activation key>
 ```
 
 `--demo` writes the demo guard marker, enables the separate `demo` package repository, and installs the demo panel build and lockdown package in place of the standard panel. The installer needs a reboot: do it when it asks, then run `/var/lib/elpan-install/continue` as root to finish, or add `--reboot` to have it do both.
+
+`--demo-ssh-allow` takes your SSH addresses, separated by commas, for example `203.0.113.7,2001:db8:7::/48`. The demo firewall is up before the reboot, so with a wrong address you can't sign in again to finish: only your provider's console is left. Without the option, the installer admits the address your SSH session comes from. Give the option if that address changes, or if you run the installer from a console. To change the addresses later, edit `SSH_ALLOW` in `/etc/elpan/demo.conf` and run `systemctl restart elpan-demo-firewall`.
 
 2. Seed the server and capture the golden copy:
 

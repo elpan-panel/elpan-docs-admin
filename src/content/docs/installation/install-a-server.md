@@ -175,6 +175,7 @@ curl -fsSL https://repo.elpan.io/install.sh | sudo bash -s -- \
 | `--no-devtools` | Skip the development toolchains (Node.js, Python, Ruby, Perl, Go, Rust, Java, .NET, Composer, WP-CLI). |
 | `--no-brew` | Skip the Homebrew installation. |
 | `--demo` | Install the locked-down public demo build in place of the standard panel. Dedicated hosts only; see [Demo server](../operations/demo-server.md). |
+| `--demo-ssh-allow <addresses>` | With `--demo`, the addresses and networks SSH is admitted from, separated by commas. Default: the address your SSH session comes from. |
 | `--ignore-disk-space` | Install on a disk with less free space than the installer asks for. It can then run out half way. |
 | `--reboot` | Reboot by itself when a reboot is needed, and go on with the installation after it ([The reboot](#the-reboot)). |
 | `--repo-url <URL>` | Install from a mirror of the Elpan repository. |
@@ -184,9 +185,9 @@ Most options can also be given as environment variables (`ELPAN_LICENSE`,
 `ELPAN_YES`, `ELPAN_HOSTNAME`, `ELPAN_ADMIN_EMAIL`, `ELPAN_THEME`,
 `ELPAN_SETUP_QUOTAS`,
 `ELPAN_IP_GROUPS`, `ELPAN_DATABASES`, `ELPAN_CLAMAV`, `ELPAN_PROFILE`,
-`ELPAN_STAGING`, `ELPAN_ACME_URL`, `ELPAN_DEMO`, `ELPAN_IGNORE_DISK_SPACE`,
-`ELPAN_REBOOT`, `ELPAN_REPO_URL`, `ELPAN_REMI_URL`), which is how a
-provisioning system passes them. An option without a value is turned on
+`ELPAN_STAGING`, `ELPAN_ACME_URL`, `ELPAN_DEMO`, `ELPAN_DEMO_SSH_ALLOW`,
+`ELPAN_IGNORE_DISK_SPACE`, `ELPAN_REBOOT`, `ELPAN_REPO_URL`,
+`ELPAN_REMI_URL`), which is how a provisioning system passes them. An option without a value is turned on
 with `1`. In `ELPAN_IP_GROUPS`, separate the groups with spaces or
 semicolons, and the addresses within a group with commas.
 [Install from a provisioning

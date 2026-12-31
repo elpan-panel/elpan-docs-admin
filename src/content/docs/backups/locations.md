@@ -135,8 +135,10 @@ What they lack today, compared with rustic:
 - **kopia** keeps no POSIX ACLs, extended attributes or hardlinks of its own.
   For a home directory the panel saves them in a file with each backup and
   puts them back after a restore. In a mailbox, hardlinked files come back as
-  separate copies, each counting against the account's disk quota. A prune
-  has no cap on how much it repacks.
+  separate copies, each counting against the account's disk quota. A file
+  name that isn't UTF-8 comes back with replacement characters in it, and a
+  restored directory has the time of the newest file in it. A prune has no
+  cap on how much it repacks.
 - **Both** delete small files of their own on every backup, so the server's
   key also needs `s3:DeleteObject`, on these objects only: restic's lock
   files, `arn:aws:s3:::<bucket>/<path>/locks/*`, or kopia's session markers,

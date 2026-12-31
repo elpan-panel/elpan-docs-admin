@@ -127,11 +127,11 @@ echo '<credential>' | elpanctl server telemetry enroll --mode pull --server-id <
 ```
 
 The agent serves everything it gathered as Prometheus text on
-`https://<server>:<port>/metrics`, and the firewall admits only the IPv4
-addresses or networks in `--pull-from`. The certificate is self-signed on
-a P-384 key, valid ten years, made on the first start in pull mode and
-kept until the server id or the host name changes;
-`--pull-tls-cert` and `--pull-tls-key` give it one of yours. The collector
+`https://<server>:<port>/metrics`, and the firewall admits only the
+addresses or networks in `--pull-from`, a comma-separated list of IPv4 and
+IPv6 ones. The certificate is self-signed on a P-384 key, valid ten years,
+made on the first start in pull mode and kept until the server id or the host
+name changes; `--pull-tls-cert` and `--pull-tls-key` give it one of yours. The collector
 authenticates with the server id and credential, pins the certificate (its
 scrape config's `tls_config.ca_file`), and must scrape with
 `honor_labels: true`. This prints the certificate to copy there, with its

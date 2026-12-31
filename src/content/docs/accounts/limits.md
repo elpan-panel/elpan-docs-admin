@@ -101,6 +101,32 @@ its databases and its mailing list archives. The account's page and
 `account view` show the usage against the limit, with the home directory,
 the databases and the archives apart.
 
+### When usage looks too low
+
+The storage limit rests on the filesystem's quotas. Files copied into an
+account by hand as root, or changed by a program that sets its own quota
+attributes, may not be counted. Two commands on the server find that and put
+it right:
+
+```
+elpanctl account quota audit --files
+elpanctl account quota repair --force
+```
+
+- `audit` alone checks the base directory of each account's storage, which
+  takes moments. With `--files` it reads every file of every account, up to
+  ten minutes for each, and lists what isn't counted. It changes nothing.
+- `repair` counts storage that was never counted as a whole. With `--force`
+  it also reads every file and counts the ones `audit --files` lists. On
+  btrfs, a subvolume inside an account's storage is only reported.
+
+:::caution
+Counting starts at once. An account that turns out to be over its storage
+limit can't write any more, and its mailboxes accept no mail, until it
+deletes files or you raise the limit. Run the audit first, and look at the
+accounts it lists.
+:::
+
 **Memory limit**, **CPU quota**, **IO weight** and **Process limit** become
 the account's systemd slice (`MemoryMax`, `CPUQuota`, `IOWeight` and
 `TasksMax`), so they cap all of the account's processes together: app
