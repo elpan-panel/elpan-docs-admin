@@ -42,7 +42,8 @@ removes it.
 ## Protect the bucket
 
 The protection is in the bucket and its keys, and the panel doesn't check
-them.
+them. [The wizard](quick-start.md#with-the-wizard) sets up all four; not
+every [storage](compatible-storage.md) can.
 
 1. **Turn versioning on for the bucket.** A key that can't delete can still
    write over an existing object. With versioning, the older version

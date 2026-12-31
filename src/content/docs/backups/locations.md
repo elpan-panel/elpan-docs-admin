@@ -30,7 +30,8 @@ the account keeps reaching what its websites write.
 
 ## The bucket and its key
 
-Create the bucket first, with versioning turned on, and a key for the
+[The wizard](quick-start.md#with-the-wizard) makes both. By hand, create the
+bucket first, with versioning turned on, and a key for the
 server that can list the bucket and read and write objects in it, but not
 delete them:
 

@@ -20,7 +20,8 @@ another host: the server never deletes a backup
 
 | Page | What it covers |
 | --- | --- |
-| [Quick start](quick-start.md) | The whole setup in three steps: the bucket and its two keys, the location, the maintenance on another machine. |
+| [Quick start](quick-start.md) | The whole setup in three steps, with the wizard or by hand: the bucket and its two keys, the location, the maintenance on another machine. |
+| [Compatible storage](compatible-storage.md) | Services and self-hosted software that can hold the backups, and which of them protect the backups from an attacker on the server. |
 | [Create the bucket with the AWS CLI](bucket-with-aws-cli.md) | The bucket and its two keys as commands for a script, on AWS, Wasabi and other storage with an IAM API. |
 | [Backup locations](locations.md) | The engine, the bucket and its key, the encryption password and the recovery kit, the active location. |
 | [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, the schedule, backing up by hand, deleted accounts. |

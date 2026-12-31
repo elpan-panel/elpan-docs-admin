@@ -44,6 +44,10 @@ the two keys are there to prevent.
    | --- | --- | --- |
    | AWS | `https://s3.$AWS_REGION.amazonaws.com` | `https://iam.amazonaws.com` |
    | Wasabi | `https://s3.$AWS_REGION.wasabisys.com` | `https://iam.wasabisys.com` |
+   | Ceph, SeaweedFS | Your S3 address | The same address |
+
+   Ceph and SeaweedFS need `AWS_REGION=us-east-1`, and [some preparation
+   first](compatible-storage.md#self-hosted-software).
 
    A bucket name is taken once for all customers of the storage provider, so
    put your company's name in it.
@@ -112,6 +116,14 @@ for role in server maintenance; do
   (umask 077; aws iam create-access-key --region us-east-1 --user-name "$user" \
     --query 'AccessKey.[AccessKeyId,SecretAccessKey]' --output text > "$role.key")
 done
+```
+
+On Ceph, which has no policies of their own, put this in the loop in place of
+the `policy=` and `attach-user-policy` commands:
+
+```
+aws iam put-user-policy --region us-east-1 --user-name "$user" \
+  --policy-name backup --policy-document "file://$role.json"
 ```
 
 `server.key` and `maintenance.key` now hold an access key ID and its secret

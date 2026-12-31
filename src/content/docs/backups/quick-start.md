@@ -1,6 +1,6 @@
 ---
 title: Quick start
-description: "From an empty S3 bucket to backups that run by themselves: a bucket with one key that can't delete and one that can, the backup location with elpanctl, and the maintenance command on another machine."
+description: "From an administrator key of your storage to backups that run by themselves, with the wizard or by hand: a bucket with one key that can't delete and one that can, the backup location with elpanctl, and the maintenance on another machine."
 sidebar:
   order: 1
 ---
@@ -10,7 +10,39 @@ a daily job on another machine that removes expired snapshots.
 
 The server gets a key that can't delete, so an attacker who takes it over
 can't delete your backups. The key that can delete stays on the other
-machine.
+machine, the *maintenance host*: any one with Docker or Podman that reaches
+the storage. With Podman, write `podman` for `docker` below.
+
+## With the wizard
+
+The wizard makes the bucket and both keys, and takes you through the other
+two steps. It works with Wasabi, AWS, Ceph, SeaweedFS, RustFS, MinIO and
+others: [Compatible storage](compatible-storage.md) has the list, and what
+each needs first.
+
+Run it on the maintenance host, as root:
+
+```
+mkdir -p /root/elpan-backup
+docker run --rm -it --user 0:0 -v /root/elpan-backup:/out:Z \
+  ghcr.io/elpan-panel/elpan-backup-maint:1 setup
+```
+
+:::danger[Not on the server]
+The wizard asks for an administrator key of your storage. It keeps the key in
+memory only, but on a server that somebody has broken into, they could read
+it as you type, and delete the backups with it.
+:::
+
+It asks for the storage, its region, the administrator key and a name for the
+server. Then it makes the bucket, tests that the server's key can't delete,
+and shows two commands to run on the server. The env file with the
+maintenance key ends up in `/root/elpan-backup`.
+
+Two things are left to you: add the two jobs it prints to the maintenance
+host's crontab, and [save the recovery kit](#save-the-recovery-kit).
+
+The rest of this page is the same setup by hand.
 
 ## Create an S3 bucket
 
@@ -90,20 +122,7 @@ On the server, as root:
    `s3.eu-central-1.amazonaws.com`. The path keeps this server's backups
    apart from anything else in the bucket, e.g. `srv1`.
 
-2. Save the recovery kit, with the `<id>` that the first command printed:
-
-   ```
-   (umask 077; elpanctl backup location export-recovery-kit <id> --format=json > recovery-kit.json)
-   ```
-
-   Move the file to a password manager or an offline vault, together with
-   the key's secret, which it leaves out.
-
-   :::danger[Without the encryption password, the backups can't be read]
-   The panel made the password when it created the location. The kit has it.
-   If the server is lost and nobody has the kit or the password, the backups
-   are lost too.
-   :::
+2. [Save the recovery kit](#save-the-recovery-kit).
 
 3. Backups now start on [their schedule](what-is-backed-up.md). To start the
    first ones at once:
@@ -112,11 +131,26 @@ On the server, as root:
    elpanctl backup run
    ```
 
+### Save the recovery kit
+
+On the server, with the `<id>` that `backup location create` printed:
+
+```
+(umask 077; elpanctl backup location export-recovery-kit <id> --format=json > recovery-kit.json)
+```
+
+Move the file to a password manager or an offline vault, together with the
+key's secret, which it leaves out.
+
+:::danger[Without the encryption password, the backups can't be read]
+The panel made the password when it created the location. The kit has it. If
+the server is lost and nobody has the kit or the password, the backups are
+lost too.
+:::
+
 ## Run the maintenance off the server
 
-The server never deletes a snapshot. Another machine does: any one that has
-Docker or Podman and reaches the bucket. With Podman, write `podman` for
-`docker` below.
+The server never deletes a snapshot. The maintenance host does.
 
 1. On the **server**, print the env file and the commands:
 
