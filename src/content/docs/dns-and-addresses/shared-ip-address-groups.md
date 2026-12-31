@@ -182,8 +182,10 @@ the public address.
 
 ## The accounts' private addresses
 
-Beside the shared public addresses, every account has a private loopback
-address of its own, which the panel uses for the account's firewall rules.
+Beside the shared public addresses, every account has a private address of
+its own, where its containers publish their ports and its programs listen.
+Only the account, its containers and the web server reach it; nothing from
+outside does.
 `account list` shows each account's (the `privateIpAddress` column) and
 `account view` one account's; `account refresh` writes the account's
 configuration again, its rules with it:
@@ -193,4 +195,31 @@ elpanctl account list
 elpanctl account refresh <username>
 ```
 
-Nothing public points at them, and nothing about them is a setting.
+### Change their network
+
+The addresses are in `10.64.0.0/13`, or another private network if the server
+was already on one that overlaps it when Elpan was installed. It exists on
+this server only, and hides a real network with the same addresses. When the
+server has to reach one, over a VPN for example, choose another private
+network, from `/8` to `/24`, in `/etc/elpan/account-network.conf`:
+
+```
+ACCOUNT_NETWORK=172.24.0.0/16
+```
+
+Then load it, and give every account an address in it:
+
+```
+systemctl restart elpan-account-network elpan-firewall
+elpan-maint account address move
+```
+
+Mounts and the containers the panel runs move along, and those containers
+restart. Whatever a customer wrote the old address into, such as a compose
+file or an app's settings, they have to change themselves:
+
+```
+elpan-maint account address find
+```
+
+lists such files, and the programs that still listen on an old address.

@@ -66,6 +66,7 @@ server itself. Refused when the endpoint is saved and at every delivery:
   IP addresses and the server's primary address among them;
 - the server's internal network, `10.91.3.0/24`, where its own containers
   (the databases, Valkey, the resolver) answer;
+- the [accounts' private addresses](../dns-and-addresses/shared-ip-address-groups.md#the-accounts-private-addresses);
 - loopback (`127.0.0.0/8`, `::1`) and link-local (`169.254.0.0/16`, where a
   cloud's metadata service answers).
 
