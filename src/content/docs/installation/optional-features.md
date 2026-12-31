@@ -80,7 +80,7 @@ memory allows it, or remove one from a larger server.
 | FTP, FTPS and SFTP access to the accounts' [shares](docset:account/files/shares) | `elpan-ftp` |
 | The [DNS service](#the-dns-service) that answers for the server's domains | `elpan-dns` |
 | [Valkey databases](#database-engines) for the accounts | `elpan-userdb-valkey-9` |
-| More fonts for the [panel's theme](../operations/appearance.md) | `elpan-fonts-extra` |
+| More fonts for the [themes](../providers/white-label.md#the-theme-editor) | `elpan-fonts-extra` |
 
 The admin app's home page lists the first five under **Not installed** when
 they are absent.

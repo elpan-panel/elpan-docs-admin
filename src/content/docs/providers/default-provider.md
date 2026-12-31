@@ -103,7 +103,7 @@ a domain added to an existing service still need a server key.
 What your customers see is the default provider's white label, as for any
 provider's customers ([White label](./white-label.md)). Its **Its customers
 see the product** is on, so without a brand of its own they see the server's
-name and logo from [**Appearance**](../operations/appearance.md), or the
+name and logo from [its theme](../operations/appearance.md), or the
 product's if you set none.
 
 If your customers may see the product's version and license on their About

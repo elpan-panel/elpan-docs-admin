@@ -104,7 +104,7 @@ scopes and the read-only default).
 | --- | --- |
 | `GET /api/v1/ping` | Who you are, as above. |
 | `GET`, `PATCH /api/v1/server` | The server and its settings: where its panels, database tools, name servers and SSH daemon are; the admin second-step policy, what the account "Can't sign in?" page offers, the account purge grace period, whether purges run automatically, whether account holders add and remove their own domains (`domainSelfServiceEnabled`, [Domain Claims](../accounts/domain-claims.md)), where the server's own mail is forwarded (`adminEmails`, a list that a PATCH replaces whole, [System mail](../mail/system-mail.md)). |
-| `GET`, `PATCH`, `DELETE /api/v1/server/theme` | The server's [theme](../operations/appearance.md#one-file-for-another-server): read it, change it, remove it. A PATCH takes the file's text in `theme`. |
+| `GET /api/v1/server/theme` | The server's [theme](../operations/appearance.md), or what is wrong with its file. The file is changed on the server, not here. |
 
 ### Accounts
 

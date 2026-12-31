@@ -111,7 +111,6 @@ menu, so this table says where each screen is covered.
 | | **Auth Log** | [Auth Log](../admin-access/auth-log.md) |
 | | **OAuth Clients** | [OAuth clients](../integrations/oauth-clients.md) |
 | **Administration** | **Admin Users** | [Admin Users](../admin-access/admin-users.md) |
-| | **Appearance** | [Appearance](../operations/appearance.md) |
 | | **License** | [License](../operations/license.md) |
 | | **Integrations** | [Server API](../integrations/server-api.md), [API Keys](../integrations/api-keys.md), [Webhooks](../integrations/webhooks.md) |
 
@@ -129,7 +128,7 @@ it: it serves a static splash page, and the server API under
 `/api/v1`, the same API as on the admin host. See
 [Server API](../integrations/server-api.md). The splash page, on the bare
 hostname and on every bare IP address of the server, shows your name
-and logo from [**Appearance**](../operations/appearance.md), or Elpan's, and a
+and logo from [the server's theme](../operations/appearance.md), or Elpan's, and a
 badge with the license's status; the signed statement behind it is
 at `/.well-known/elpan/license`
 ([The public attestation](../operations/license.md#the-public-attestation)).

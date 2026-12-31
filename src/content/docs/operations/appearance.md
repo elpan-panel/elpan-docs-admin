@@ -1,13 +1,67 @@
 ---
-title: Appearance
-description: "The server's theme: its name, logo, colors, corners and fonts. Where it shows, what a hosting provider's customers see of it, where Elpan's name stays, and carrying a theme to another server as one file."
+title: The server's theme
+description: "Your name, logo, colors, corners and fonts on the admin app, the provider panel and the splash page: one file on the server. Making it, putting it there at the installation or later, where it shows, and what a hosting provider's customers see of it."
 sidebar:
   order: 4
 ---
 
-**Appearance**, under **Administration** in the admin app, sets the server's
-*theme*. It has two parts: the *brand*, which is your name, logo and
-wordmark, and the *look*, which is the colors, corners and fonts.
+The server's *theme* is the file `/etc/elpan/theme/server.json`. It has two
+parts: the *brand*, which is your name, logo and wordmark, and the *look*,
+which is the colors, corners and fonts. A server without the file has
+Elpan's.
+
+There is no page for it in the admin app. Whoever sets up servers for others
+can put their brand on each one without signing in to it.
+
+## Make the file
+
+It is the file that a hosting provider's **Brand** tab exports, with the
+images inside it. The editor there has a preview:
+
+1. In the admin app, open a provider under **Hosting Providers**, such as
+   the [default provider](../providers/default-provider.md), and set [its
+   brand](../providers/white-label.md#brand). Its customers see it as soon as
+   you save.
+2. Click **Export**, or run:
+
+   ```
+   elpanctl provider theme show <provider> --format=json > theme.json
+   ```
+
+You can do this on any server and use the file on all of them. You can also
+write it by hand; every field is optional, but without a name the images
+don't show:
+
+```json
+{"name": "Kerinci Data", "mode": "custom", "accent": "#0f766e"}
+```
+
+## Put it on a server
+
+**At the installation**, give its URL to the
+[installer](../installation/install-a-server.md#run-the-installer):
+
+```
+--theme=https://kerinci-data.test/theme.json
+```
+
+The installer downloads it once. A URL that doesn't answer with a JSON file
+stops the installation before the license key is used.
+
+**On a running server**, copy the file into place, as root:
+
+```
+install -m 0644 theme.json /etc/elpan/theme/server.json
+elpanctl server theme show
+```
+
+`server theme show` prints the theme in use, or says what is wrong with the
+file. A file with a mistake in it isn't used at all, and the server shows
+Elpan's brand until you correct it. The panels change with the next page
+someone opens, the splash page a few seconds later.
+
+To go back to Elpan's, remove the file. Updates leave it alone, and the
+server's [backups](../backups/index.md) have it with the rest of `/etc`.
 
 ## Where it shows
 
@@ -54,73 +108,6 @@ whose server their provider uses.
   the license's state.
 
 The splash page keeps its badge with the license's status.
-
-## The editor
-
-**Mode** decides how much you set:
-
-| Mode | You set |
-| --- | --- |
-| **Preset** | A **Hue**: Neutral, Cyan, Blue, Indigo, Violet, Rose, Emerald, Amber or Slate. The panel derives every shade from it. |
-| **Custom** | An **Accent Color**, a **Background Color** and a **Card Color**, from which the panel derives the rest. |
-| **Expert** | Every color token separately, for light and for dark mode. |
-| **JSON** | The whole theme as text, without its images. |
-
-A preset takes a text font and a heading font of your choice. **Custom** and
-**Expert** also have:
-
-- **Corners**: the radius of **Cards**, **Buttons and Inputs**, **Small
-  Pieces** and **Badges and Bars**, as a step or in pixels.
-- **Fonts**: the **Text Font**, **Heading Font** and **Monospace Font**,
-  each with its weight, and the heading's letter-spacing. Buttons, labels
-  and bold text stay the same steps heavier than the text.
-
-:::note[Light and dark are not the theme]
-A theme carries both a light and a dark palette. Which one a visitor sees
-follows their operating system until they use the control in the panel's
-top bar, and is then remembered per browser. The theme is yours; that
-switch is theirs.
-:::
-
-:::note[Fonts come from packages]
-The fonts the editor offers are the ones installed on the server:
-`elpan-fonts` (which the panel requires) and `elpan-fonts-extra`, which
-the `elpan` package recommends. Removing `elpan-fonts-extra` saves about
-10 MB; a theme that named one of its fonts falls back to its base font,
-and nothing breaks.
-:::
-
-## One file for another server
-
-**Export** downloads the theme as `theme.json`, with the images inside it.
-**Import** takes that file on this page or on a provider's **Brand** tab, on
-any server. On the command line:
-
-```
-elpanctl server theme show --format=json > theme.json
-elpanctl server theme set theme.json
-elpanctl provider theme show <provider> --format=json > theme.json
-elpanctl provider theme set <provider> theme.json
-```
-
-An exported file replaces the whole theme. You can also write a shorter one
-that changes only a part:
-
-- A field of the brand (`name`, `logo`, `logoDark`, `wordmark`,
-  `wordmarkDark`) that is left out keeps its value, and `null` removes it.
-- The look is replaced as a whole when the file has `mode`, and kept when the
-  file has none of its fields. `"mode": null` removes it.
-
-```json
-{"name": "Kerinci Data", "wordmark": null}
-```
-
-`--images=off` on `show` leaves the images out, for a file you want to read or
-edit; setting it back keeps them. `server theme reset` and
-`provider theme reset <provider>` remove both parts.
-
-`provider theme show` prints what the provider has set itself, not what its
-customers see in place of what is missing.
 
 To give every server the same theme, see the
 [fleet manager docs](docset:fleet/your-brand/white-label-a-server).

@@ -82,7 +82,7 @@ nor change it. On, the provider's customers see:
 
 Off, they see none of it: a plain brand until the provider sets its own.
 It is on for the default provider, so your own customers see the brand you
-set in **Appearance**, and off for every other provider; a new provider has
+set in [the server's theme](../operations/appearance.md), and off for every other provider; a new provider has
 it off. An authenticator app set up before a change keeps
 the name it was given.
 
@@ -146,15 +146,78 @@ The name with its images and the look [fall back to the server's
 separately](../operations/appearance.md#when-a-provider-has-its-own). Images
 without a name don't show.
 
-You can carry the name, images and look from one provider or server to
-another [as one
-file](../operations/appearance.md#one-file-for-another-server). The footer,
-the support contact and the help link are not in it.
-
 **Language of new accounts**, on the same tab, is the language a new account
 of the provider starts in. The provider can give one account another when it
 creates it (`account create --locale=<code>`), and a holder who chooses a
 language keeps it.
+
+### The theme editor
+
+**Mode** decides how much you set:
+
+| Mode | You set |
+| --- | --- |
+| **Preset** | A **Hue**: Neutral, Cyan, Blue, Indigo, Violet, Rose, Emerald, Amber or Slate. The panel derives every shade from it. |
+| **Custom** | An **Accent Color**, a **Background Color** and a **Card Color**, from which the panel derives the rest. |
+| **Expert** | Every color token separately, for light and for dark mode. |
+| **JSON** | The whole theme as text, without its images. |
+
+A preset takes a text font and a heading font of your choice. **Custom** and
+**Expert** also have:
+
+- **Corners**: the radius of **Cards**, **Buttons and Inputs**, **Small
+  Pieces** and **Badges and Bars**, as a step or in pixels.
+- **Fonts**: the **Text Font**, **Heading Font** and **Monospace Font**,
+  each with its weight, and the heading's letter-spacing. Buttons, labels
+  and bold text stay the same steps heavier than the text.
+
+:::note[Light and dark are not the theme]
+A theme carries both a light and a dark palette. Which one a visitor sees
+follows their operating system until they use the control in the panel's
+top bar, and is then remembered per browser. The theme is yours; that
+switch is theirs.
+:::
+
+:::note[Fonts come from packages]
+The fonts the editor offers are the ones installed on the server:
+`elpan-fonts` (which the panel requires) and `elpan-fonts-extra`, which
+the `elpan` package recommends. Removing `elpan-fonts-extra` saves about
+10 MB; a theme that named one of its fonts falls back to its base font,
+and nothing breaks.
+:::
+
+### One file for another provider or server
+
+**Export** downloads the name, the images and the look as `theme.json`, with
+the images inside it. **Import** takes that file on any provider's **Brand**
+tab, on any server. The footer, the support contact and the help link are not
+in it. On the command line:
+
+```
+elpanctl provider theme show <provider> --format=json > theme.json
+elpanctl provider theme set <provider> theme.json
+```
+
+The same file can be [the server's theme](../operations/appearance.md).
+
+An exported file replaces the whole theme. You can also write a shorter one
+that changes only a part:
+
+- A field of the brand (`name`, `logo`, `logoDark`, `wordmark`,
+  `wordmarkDark`) that is left out keeps its value, and `null` removes it.
+- The look is replaced as a whole when the file has `mode`, and kept when the
+  file has none of its fields. `"mode": null` removes it.
+
+```json
+{"name": "Bromo Hosting", "wordmark": null}
+```
+
+`--images=off` on `show` leaves the images out, for a file you want to read or
+edit; setting it back keeps them. `provider theme reset <provider>` removes
+both parts.
+
+`provider theme show` prints what the provider has set itself, not what its
+customers see in place of what is missing.
 
 ## Private nameservers
 

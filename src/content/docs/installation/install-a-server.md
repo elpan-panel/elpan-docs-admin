@@ -163,6 +163,7 @@ curl -fsSL https://repo.elpan.io/install.sh | sudo bash -s -- \
 | `-y`, `--yes` | Don't ask anything: the hostname, the admin email, whether to go on without quotas. |
 | `--hostname <fqdn>` | Set the server hostname before initializing, instead of reading `hostname -f`. |
 | `--admin-email <address>` | Where the server's own mail goes: cron failures, mail alarms, license notices, abuse reports. Repeatable. Asked for on a terminal when you don't give it. See [System mail](../mail/system-mail.md). |
+| `--theme=<URL>` | Give the server your name, logo and colors: the URL of a theme file, which is saved as `/etc/elpan/theme/server.json`. See [The server's theme](../operations/appearance.md). |
 | `--setup-quotas` | Turn on the quotas that storage limits need, on an XFS `/home` ([Quotas on /home](#quotas-on-home)). |
 | `--ip-group <addresses>` | Create a shared IP address group from these addresses, separated by commas. Behind a 1:1 NAT, an address is `<private>=<public>`. Repeatable, one group per occurrence. |
 | `--allow-private` | Accept a private address with no public one, for a server that only an internal network reaches. |
@@ -180,7 +181,8 @@ curl -fsSL https://repo.elpan.io/install.sh | sudo bash -s -- \
 | `--remi-url <URL>` | Install from a mirror of the Remi repository. |
 
 Most options can also be given as environment variables (`ELPAN_LICENSE`,
-`ELPAN_YES`, `ELPAN_HOSTNAME`, `ELPAN_ADMIN_EMAIL`, `ELPAN_SETUP_QUOTAS`,
+`ELPAN_YES`, `ELPAN_HOSTNAME`, `ELPAN_ADMIN_EMAIL`, `ELPAN_THEME`,
+`ELPAN_SETUP_QUOTAS`,
 `ELPAN_IP_GROUPS`, `ELPAN_DATABASES`, `ELPAN_CLAMAV`, `ELPAN_PROFILE`,
 `ELPAN_STAGING`, `ELPAN_ACME_URL`, `ELPAN_DEMO`, `ELPAN_IGNORE_DISK_SPACE`,
 `ELPAN_REBOOT`, `ELPAN_REPO_URL`, `ELPAN_REMI_URL`), which is how a
@@ -195,7 +197,8 @@ else it needs.
 
 In order:
 
-1. Checks RAM and disk space, picks the sizing profile, and activates the license with
+1. Checks RAM and disk space, picks the sizing profile, downloads the file
+   of `--theme`, and activates the license with
    Elpan's license server before changing anything on the system (on a
    re-run of an activated server, keeps the existing activation).
 2. Disables SELinux (`selinux=0` on the kernel command line), and sets up
