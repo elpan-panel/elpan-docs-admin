@@ -64,7 +64,7 @@ Only six hostnames serve panel, portal, webmail or landing pages. Sign-in creden
 | `https://accounts.<demo-domain>/` | Identity portal | `user` / `user` |
 | `https://mail.<demo-domain>/` | Webmail | `user` / `user` |
 
-Every other hostname — including `<demo-domain>` itself, websites and subdomains visitors create, phpMyAdmin, Adminer, DAV and autoconfig — returns HTTP `403` with a dedicated **Not available in the demo** page. User-editable content is never served publicly.
+Every other hostname — including `<demo-domain>` itself, websites and subdomains visitors create, phpMyAdmin, Adminer, DAV and autoconfig — returns HTTP `403` with a dedicated **Not available in the demo** page. User-editable content is never served publicly. The server's own requests get the same page, so `curl` on the server does not show a hosted website either.
 
 Every panel page displays a banner noting that changes are limited, nothing leaves the server, and everything resets every hour.
 
@@ -78,7 +78,8 @@ Each control holds independently if another layer fails:
 - **Authoritative DNS and null mail records**: visitors can create mail services and edit DNS records in the panel, while public DNS on port 53 always publishes null mail records (`MX 0 .`, `v=spf1 -all`, `_dmarc` `p=reject;`) and never publishes visitor-added zones, external targets or arbitrary `TXT` records. Mail between demo mailboxes delivers locally; mail to outside recipients bounces immediately.
 - **Self-reliant certificates**: the server orders and renews real wildcard certificates over DNS-01 only for `<server>` (`*.<server>`) and `<demo-domain>` (`*.<demo-domain>`), dialing the configured ACME CA through a local allowlisted proxy. Requests for any other domain or IP address are refused locally without contacting the CA, and downloading private keys is refused in every format.
 - **Fake AI model**: the AI assistant talks to a local stub on loopback that waits briefly and replies `"In a real installation, I would help you with that."` without contacting an external LLM or charging any budget.
-- **No account code execution**: every account user has a demo login shell that prints a refusal and exits, `crond` is masked so visitor cron jobs never run, starting app servers or containers is refused, deployments from git are not offered, and systemd user slice caps (`CPUQuota=5%`, `MemoryMax=64M` and `TasksMax`) constrain account users without limiting root SSH sessions.
+- **No account code execution**: every account user has a demo login shell that prints a refusal and exits, `crond` is masked so visitor cron jobs never run, application servers, containers, git and Matrix servers and deployments from git are not offered, whatever a plan allows, and systemd user slice caps (`CPUQuota=5%`, `MemoryMax=64M` and `TasksMax`) constrain account users without limiting root SSH sessions.
+- **SSH**: the accounts can't sign in with a password or forward ports, because their passwords are public. The same holds for every other user except root and the members of `wheel`, so add an administrator who has a user of their own to `wheel`.
 
 ## Hourly reset
 
