@@ -70,12 +70,35 @@ each); as one coverage set they are two.
 
 A certificate's renewal point is two-thirds of the way through its lifetime
 (halfway for a lifetime under 10 days). Every hour, at 23 minutes past, the
-panel orders for up to 100 hosts that have no certificate, a self-signed one,
-or one past its renewal point, and then for the IP addresses. A host whose
-attempt failed is held for two hours and given up on after 24 failures; a
-host whose name doesn't work yet (a new host whose DNS is still
-publishing) is retried within minutes instead. `host view <hostname>` shows
-the last outcome, its reason, the last attempt and the failure count.
+panel looks at every host that has no certificate, a self-signed one, or one
+past its renewal point, and orders for those that are ready. The server's IP
+addresses come last. `host view <hostname>` shows the last outcome, its
+reason, the last attempt and the failure count.
+
+### When a host is ready
+
+| The host's DNS zone | Ready when |
+| --- | --- |
+| Is on this server, and the domain's registrar names this server's name servers | Always, wherever the host's own records point |
+| Is anywhere else, or the registrar doesn't name them yet | The host's name leads to this server at **every** address it has, IPv4 and IPv6 |
+
+A host that isn't ready costs the certificate authority nothing, so the panel
+keeps looking every hour for as long as it takes. A domain can be pointed at
+the server long after its account was created; its certificates follow by
+themselves, within the hour at most. Usually they come sooner: when a visitor
+opens a host over HTTPS that waits for its certificate, the panel checks that
+host at once (each host at most once in ten minutes, and 60 hosts an hour).
+
+An IPv6 address left over from an earlier server is a common reason a host
+stays not ready: some visitors, and the certificate authority, reach the other
+machine.
+
+### When the authority turns a ready host down
+
+The panel orders again every hour, or when the authority says it may. After 24
+refusals in a row it orders once a day and writes the authority's answer to its
+log as an error, since a host that is ready and still refused points at a fault
+that needs you. The host's page shows what the authority said.
 
 Where the CA publishes renewal information (ACME Renewal Information;
 Let's Encrypt does), an hourly check at 13 minutes past moves the renewal
@@ -83,11 +106,10 @@ point into the window the CA suggests, and the renewal order names the
 certificate it replaces. `certificate renewal-window check` runs that check
 by hand.
 
-:::caution[Renewal takes time after a fix]
-A certificate authority's rate limits can block a domain for days, so the
-panel keeps its deliberate pace after you correct DNS for a host. Don't
-force repeated orders; run `certificate provision auto` once if you don't
-want to wait for the next hour.
+:::caution[Don't force repeated orders]
+A certificate authority's rate limits can block a domain for days. After you
+correct DNS for a host, the next hourly run picks it up; run `certificate
+provision auto` once if you don't want to wait.
 :::
 
 ## When the panel's own certificate has expired
@@ -187,7 +209,7 @@ end and shows its progress and log (`--no-wait` returns at once, and
 
 | Command | What it does |
 | --- | --- |
-| `certificate provision auto` | *Task.* The hourly round, now; its log says what it ordered and its result counts the hosts and addresses. `--dry-run` lists what it would order, `--exact` orders each host's own name, `--force` ignores the six-hour floor on reordering a set and includes hosts held after a failure. |
+| `certificate provision auto` | *Task.* The hourly round, now; its log says what it ordered and its result counts the hosts and addresses. `--dry-run` says of every host whether it would order for it, and why not, `--exact` orders each host's own name, `--force` ignores the six-hour floor on reordering a set and includes hosts held after a failure. |
 | `certificate provision manual <name>...` | *Task.* Orders a certificate for the names you type, wildcards included, as typed and without widening, and puts it into service on their hosts. Also for the server's IP addresses (not both kinds at once). `--force` orders again within six hours of the last; for an address it needs `--force-address` as well. The task shows the order's progress; it ends `issued`, `already-covered` (a live certificate covered the names and was applied) or `deferred` (not possible yet, retried by the hourly round), and fails when the CA refuses. |
 | `certificate apply <hostname>... [--force]` | Chooses the best available certificate for the hosts and installs it. A name that is no host on this server is skipped and listed under `notFound`, and `hosts` lists only those it was applied to; when no name is a host, nothing is applied and the command fails (exit 1; 404 through the API). `--force` rewrites the files and the daemons' configuration even when the choice is unchanged, e.g. after a configuration template changed. |
 | `certificate audit-ownership [--backfill]` | *Task.* Reports certificates that name hosts of another owner, wildcards whose base host changed owner, or names not hosted here. `--backfill` hands a server certificate whose names all belong to one account to that account. |
