@@ -17,6 +17,9 @@ machine.
 Any S3-compatible storage will do, if it can make a key that can't delete.
 The policies below are in AWS's format.
 
+On AWS, Wasabi and other storage with an IAM API, [a few AWS CLI
+commands](bucket-with-aws-cli.md) do all of this section.
+
 1. Create a private bucket for the backups, and turn on **versioning**. A key
    that can't delete can still overwrite an object, and versioning keeps the
    version before it.
