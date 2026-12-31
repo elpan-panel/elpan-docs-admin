@@ -204,7 +204,7 @@ In order:
    re-run of an activated server, keeps the existing activation).
 2. Disables SELinux (`selinux=0` on the kernel command line), and sets up
    the quotas with `--setup-quotas`.
-3. Verifies Elpan's repository signing keys (ML-DSA-87+Ed448 and Ed25519),
+3. Verifies Elpan's repository signing keys (ML-DSA-87+Ed448, and a classical one),
    installs the EPEL, Remi and Elpan repositories, and enables CRB.
 4. Installs the quality-of-life tools, and the development toolchains
    unless `--no-devtools`.

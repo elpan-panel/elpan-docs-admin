@@ -109,7 +109,7 @@ slot     1
 command  docker run -d --name elpan-egress-srv1 --restart unless-stopped \
            --network host --read-only --cap-drop ALL --security-opt no-new-privileges \
            ghcr.io/elpan-panel/elpan-egress:1 \
-           run --token eyJhbGciOiJFZERTQSIs…
+           run --token eyJhbGciOiJIUzI1NiIs…
 note     Run this on the egress node (Linux, Docker or Podman, outbound port 25 open). …
 next     elpanctl server mail-egress node wait
 ```
@@ -163,6 +163,9 @@ elpanctl server mail-egress node rotate
 
 It asks for confirmation first (`--yes` skips the question), and prints a new command; the old token
 is refused from then on. Replace the container with the new one.
+
+A node set up before this version has a token of the old kind. It keeps
+working; replace it the same way.
 
 To move from one node to another, create the new one: mail goes on through
 the old node until the new one is switched to, then the old one is
@@ -231,6 +234,8 @@ elpanctl server mail-egress direct
   last report, the recent refused and replaced paths, and the gateway
   domains and flattened names above. `--format=json` prints it as one
   object.
+  It also says when a node's token is of the old kind, or its tunnel has no
+  preshared key, and what to do about it.
 - **`check`**: the server's checks now, run on the server; it exits 1
   and names them when one fails, and `status` shows them afterwards.
 - **`direct`**: back to sending directly, at once and with no check. This
