@@ -55,7 +55,8 @@ from the panel. The API key is stored with the zone.
 
 The apex NS records are Cloudflare's, assigned and not overwritable. TTLs
 are clamped into 60–86400 on the way out, and a proxied record stores a TTL
-of 1. The **Cloudflare Proxy** tab the backend adds to the zone is where
+of 1. A zone holds only so many records, [200 on the Free
+plan](#a-zone-with-more-records-than-the-provider-holds). The **Cloudflare Proxy** tab the backend adds to the zone is where
 the account holder turns proxying on per record. The API token is stored
 with the zone.
 
@@ -99,6 +100,9 @@ What it gives up:
   needs a record written into the zone. The account form and the
   certificate command refuse a wildcard on such a zone and say why; per-name
   certificates are unaffected.
+- **A complete list.** Only the records the domain needs count as
+  outstanding. The ones it works without are listed apart, as **Optional
+  Records**.
 - **Deletions.** The panel cannot enumerate the zone, so a record the
   provider serves and the panel does not publish is never noticed. The zone
   is the account holder's; the panel is a checklist, not an authority over
@@ -108,6 +112,36 @@ What it gives up:
 A zone on this backend is not listed under **Zones Behind** on [DNS
 Publication Failures](dns-publication-failures.md#zones-behind): its
 outstanding rows are a to-do list, not a fault.
+
+## A zone with more records than the provider holds
+
+Cloudflare limits the records of a zone: 200 on the Free plan (1,000 for a zone
+created there before September 2024) and 3,500 on Pro and Business. A domain
+with mail and one website is about 60 records, and each further website name
+about seven, so a Free zone is full at around 20 names.
+
+The panel asks Cloudflare for the zone's limit, and when the records don't fit
+it leaves out whole classes of the ones it generates, the least important
+first:
+
+| Class | Records | Left out |
+| --- | --- | --- |
+| **Redundant** | The DKIM wildcard of a name without mail, the STARTTLS variants of the mail discovery records | First |
+| **Helpful** | The null MX of a name without mail, HTTPS records, mail and calendar discovery, TLS reporting | Second |
+| **Protective** | CAA, the SPF and DMARC records of a name without mail, SSH fingerprints | Last |
+| **Required** | Addresses, name servers, MX, SPF, DKIM, DMARC and MTA-STS of a mail domain, and every record the account holder added | Never |
+
+A class comes back by itself when there is room for it. Records added at
+Cloudflare that the panel can't manage take room too and are counted.
+
+- The account holder sees on the zone how many records fit and which are left
+  out, and each such record is marked **Left out**.
+- Nothing is reported to you for a zone that leaves records out: it is not
+  behind, and is not listed under **Zones Behind**.
+- When the **Required** records alone don't fit, those already published stay,
+  the rest waits, and the account holder is told in the zone's **Publication
+  Issues**. Only they can solve it, with fewer records or a larger plan.
+- The [mirror](#the-mirror) always has every record.
 
 ## The mirror
 
