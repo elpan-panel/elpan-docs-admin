@@ -306,9 +306,11 @@ Starlight's i18n translates the site. Two rules keep pages translatable:
 
 ## Screenshots
 
-Write each page so that it works without images. When a page needs a
-screenshot, take it with the `panel-screenshot` skill in `elpan-dev`: a
-leased ephemeral panel named `server.test` with account `tambora` and domain
-`tambora-supply.test` (**Tambora Supply**), saved into `src/assets/screens/`
-with stable kebab-case filenames and linked from the page by its relative
-path.
+Write each page so that it works without images. A screenshot
+of the panel is a saved page that the build draws in the brand's theme: take
+it with the `panel-screenshot` skill in `elpan-dev`, on a leased panel named
+`server.test` with account `tambora` and domain `tambora-supply.test`
+(**Tambora Supply**). It goes into `panel/screens/<name>.html`; the page links
+`src/assets/screens/rendered/<name>.png` by its relative path. The reader may
+see it in another brand's colours, so never refer to a colour in it. A
+terminal's screenshot stays an image, in `src/assets/screens/`.

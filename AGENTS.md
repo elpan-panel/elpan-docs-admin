@@ -49,12 +49,13 @@ broken most often:
   `example.com` where prose needs no brand; never use `Northwind`, `Acme`,
   `Contoso`, or `Fernhollow`. The full table is in elpan-dev's `AGENTS.md`
   ("Mock names").
-- **Screenshots.** Whenever a screenshot of the panel is needed, use the
-  `panel-screenshot` skill (`.agents/skills/panel-screenshot/SKILL.md` in
-  `elpan-dev`). It leases an ephemeral panel named `server.test`, creates
-  the `tambora` account and `tambora-supply.test` domain, captures clean
-  screenshots into `src/assets/screens/` (linked from the page by its
-  relative path), and releases the panel when done.
+- **Screenshots.** A screenshot of the panel is a saved page, not an image:
+  `panel/screens/<name>.html`, drawn in the brand's theme when the docs are
+  built, light and dark. Take it with the `panel-screenshot` skill
+  (`.agents/skills/panel-screenshot/SKILL.md` in `elpan-dev`) and link it from
+  the page as `src/assets/screens/rendered/<name>.png`, by its relative path.
+  Never edit a saved page by hand, nor `theme/` and `panel/rules/`, which are
+  copies. This repository is public: a saved page holds only what it shows.
 
 - **No Elpan look in the repository.** It ships Starlight's default look
   and a neutral `src/brand/` for licensees to replace; Elpan's own brand
