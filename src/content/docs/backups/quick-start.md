@@ -9,7 +9,8 @@ Three steps: a bucket with two keys, the backup location on the server, and
 a daily job on another machine that removes expired snapshots.
 
 The server gets a key that can't delete, so an attacker who takes it over
-can't delete your backups. The key that can delete stays on the other
+can't delete your backups ([Ransomware
+resistance](ransomware-resistance.md)). The key that can delete stays on the other
 machine, the *maintenance host*: any one with Docker or Podman that reaches
 the storage. With Podman, write `podman` for `docker` below.
 

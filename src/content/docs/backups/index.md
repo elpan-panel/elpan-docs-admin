@@ -10,6 +10,10 @@ The server backs up *assets* on a schedule, into one encrypted *backup
 location* in S3-compatible object storage. An asset is an account's home
 directory, a database, a mailbox, the panel's own database, or the server's
 system files; a *snapshot* is one complete copy of an asset at one moment.
+Backups are [incremental and
+deduplicated](what-is-backed-up.md#incremental-backups-and-deduplication),
+and built for [ransomware resistance](ransomware-resistance.md): the server
+can add backups, but not delete them.
 
 Nothing is backed up until you add a backup location and make it active.
 From then on the panel creates an asset for each new home directory,
@@ -22,6 +26,7 @@ another host: the server never deletes a backup
 | --- | --- |
 | [Quick start](quick-start.md) | The whole setup in three steps, with the wizard or by hand: the bucket and its two keys, the location, the maintenance on another machine. |
 | [Compatible storage](compatible-storage.md) | Services and self-hosted software that can hold the backups, and which of them protect the backups from an attacker on the server. |
+| [Ransomware resistance](ransomware-resistance.md) | What an attacker on the server can and can't do to the backups, what that depends on, and what to do after an attack. |
 | [Create the bucket with the AWS CLI](bucket-with-aws-cli.md) | The bucket and its two keys as commands for a script, on AWS, Wasabi and other storage with an IAM API. |
 | [Backup locations](locations.md) | The engine, the bucket and its key, the encryption password and the recovery kit, the active location. |
 | [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, the schedule, backing up by hand, deleted accounts. |

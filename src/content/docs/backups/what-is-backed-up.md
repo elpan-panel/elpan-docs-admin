@@ -61,6 +61,29 @@ A new retention policy applies to the snapshots taken from then on
 A database made later starts at seven days again, so run it again from time
 to time.
 
+## Incremental backups and deduplication
+
+The first backup of an asset uploads all of it. Every one after that is
+incremental: it uploads only the data that changed. Each snapshot is still
+complete, so a restore needs no other snapshot, and removing an old one never
+breaks a newer one.
+
+Deduplication works across the whole location. Data that is already there,
+from any account, isn't stored again: the same WordPress version in a hundred
+accounts takes the space of one. What is new is compressed before it is
+uploaded.
+
+For the size of your bucket, this means:
+
+- **More backups of a home directory or a mailbox cost little.** They add
+  what changed, whether you back up every day or every three days.
+- **A database costs more.** Each run writes a new dump, and changes spread
+  over a large table make more of it new than you edited.
+- **Photos and videos count in full, once.** They hardly compress, but are
+  uploaded only the first time.
+- **Removed backups free their space late:** after `prune`, and then after the
+  days the lifecycle rule keeps old versions.
+
 ## When backups fail
 
 The server mails you, to [system mail](../mail/system-mail.md), when:
