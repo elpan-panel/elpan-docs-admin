@@ -17,8 +17,8 @@ The server refuses a script for these reasons:
 
 A refused PHP script answers **200** with the text `Security policy
 disallows executing scripts uploaded by another script.`, and so does one
-whose owner can't be resolved. A refused CGI program answers **403
-Forbidden**. Only the script the request names is checked: a file it
+whose owner can't be resolved. A refused CGI program answers **500
+Internal Server Error**. Only the script the request names is checked: a file it
 includes still loads.
 
 A PHP script the account owner owns runs wherever it is, even in a folder
@@ -103,7 +103,8 @@ write. Only the last extension of a file name selects one, so
 CGI is a website setting, **CGI Programs**, off by default. Off, a `.cgi`
 or `.fcgi` file answers 403; on, the website runs them, and `index.cgi`
 can be its index page. A program is refused for the `owner`, `folder` and
-`file` reasons, and also when the account owner doesn't own it.
+`file` reasons, and also when the account owner doesn't own it. It then
+answers 500, not 403.
 
 The holder sets it on the website's settings
 ([**CGI Programs**](docset:account/domains-and-services/services#cgi-programs));
