@@ -92,6 +92,7 @@ What a part lets through in 30 days:
 | Part | Worst month | Example |
 | --- | --- | --- |
 | Fixed window | Its amount × 30 days ÷ its length. | `fixed:6000000/P7D`: 6 × 30 ÷ 7, about 25.7 MTOK, about $26. |
+| Anchored window | The same, or its amount for `P1M`. | `anchored:4000000/P1M`: 4 MTOK, $4. |
 | Sliding window | About the same: its amount × 30 days ÷ its length. | `6000000/P7D`: about 25.7 MTOK. |
 | Token bucket | Its burst, plus its refill over 30 days. | `100000/P1D/2000000`: 2 + 0.1 × 30 = 5 MTOK, $5. |
 

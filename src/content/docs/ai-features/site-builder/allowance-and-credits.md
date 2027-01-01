@@ -33,13 +33,14 @@ With neither, the account has no AI Site Builder.
 ## The allowance
 
 One or more parts in the
-[rate-limiter notation](../../accounts/limits.md#the-rate-limiter-notation),
-with amounts in tokens. Each part is a fixed window, a sliding window or a
+[rate limit notation](../../accounts/rate-limit-notation.md),
+with amounts in tokens. Each part is a window (fixed, anchored or sliding) or a
 token bucket, and they differ in how the room comes back:
 
 | Part | Example | How the room comes back |
 | --- | --- | --- |
 | Fixed window | `fixed:4000000/P30D`: 4 MTOK in 30 days. | The window opens at the account's first use and, once it has ended, opens again at the next use with the whole amount. |
+| Anchored window | `anchored:4000000/P1M`: 4 MTOK each calendar month. | The whole amount is back when the next window starts, whether the account used any or not. |
 | Sliding window | `4000000/P30D`: 4 MTOK in any 30 days. | Each spend counts for 30 days after it was made, so room comes back as the oldest spends leave. Never more than the amount in any 30 days. |
 | Token bucket | `250000/PT1H/1500000`: up to 1.5 MTOK at once, 250 kTOK more each hour. | The bucket starts full and refills continuously at the rate, a little at a time, up to the burst. |
 
@@ -60,7 +61,9 @@ An empty value is no allowance: the account pays with credits alone.
 
 **A change of the allowance keeps what was used.** A fixed window keeps
 when it opened and what it used: raised, it gives more room in the same
-window; lowered, less room, possibly none; a new length moves its end. A
+window; lowered, less room, possibly none; a new length moves its end. An
+anchored window whose start changes counts what was spent since the new
+one. A
 sliding window counts the same spends against the new amount and length
 at once. A bucket keeps how far below full it is: a larger burst gives
 room at once, and a new rate refills from then on. A part whose policy
@@ -73,7 +76,7 @@ elpanctl account site-builder reset <username>
 ```
 
 or **Reset** on the account's **AI Site Builder** tab. The next run has the
-whole amount: fixed windows open afresh, buckets are full, and sliding
+whole amount: fixed windows open afresh, anchored ones are whole until they end, buckets are full, and sliding
 windows count only what is spent after the reset. Credits and the record
 of spends stay. A reset is recorded with who did it.
 
@@ -164,7 +167,7 @@ about $0.10 each on a Sonnet-class model: the default lets one account
 cost you $2 to $3 in 30 days
 ([Size an offer](size-an-offer.md#the-free-questions-are-your-cost)).
 The setting is a rate limit in the same notation, counted in questions,
-and takes the same three policies:
+and takes the same forms:
 
 | Setting | Means |
 | --- | --- |
@@ -172,6 +175,7 @@ and takes the same three policies:
 | `20/P3D` | 20 in any three days. |
 | `20/P1D` | 20 in any 24 hours. |
 | `fixed:20/P1D` | 20 in a day that starts at the account's first free question. |
+| `anchored:20/P1M` | 20 each calendar month. |
 | `5/PT1H,20/P1D` | At most 5 in an hour, and 20 in any 24 hours. |
 | `2/PT1H/10` | 10 saved up, 2 more each hour. |
 | `0` | None: every question is charged. |

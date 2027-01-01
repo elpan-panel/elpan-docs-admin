@@ -31,24 +31,24 @@ the web application firewall blocks is counted as the website's.
 ## Limit an account's bandwidth
 
 **Bandwidth limit** is in the account's [limits](../accounts/limits.md), and
-in a [hosting plan](../accounts/hosting-plans.md), as gigabytes each
-calendar month, week or day. **Custom** takes the [rate-limiter
-notation](../accounts/limits.md#the-rate-limiter-notation), as the command
-line does:
+in a [hosting plan](../accounts/hosting-plans.md), in the [rate limit
+notation](../accounts/rate-limit-notation.md):
 
 ```
-elpanctl account edit tambora --bandwidth-limit=fixed:100G/P1M
+elpanctl account edit tambora --bandwidth-limit=anchored:100G/P1M
 ```
 
 | Limit | Means |
 | --- | --- |
-| `fixed:100G/P1M` | 100 GB each calendar month; the count starts again on the 1st |
+| `anchored:100G/P1M` | 100 GB each calendar month; the count starts again on the 1st |
+| `anchored:100G/P1M/15th (Asia/Jakarta)` | 100 GB a month; the count starts again on the 15th, at midnight in Jakarta |
 | `100G/P1M` | 100 GB in any month; yesterday's traffic makes room again a month later |
 | `1G/P1D/30G` | 1 GB more every day, saved up to 30 GB |
-| `fixed:100G/P1M,fixed:20G/P1D` | Both: 100 GB a month, and never over 20 GB on one day |
+| `anchored:100G/P1M,anchored:20G/P1D` | Both: 100 GB a month, and never over 20 GB on one day |
 
 It counts what the pages here count: in, out or both as **Settings** has it,
-without the refused requests and private networks. Periods are in UTC.
+without the refused requests and private networks. Periods are in UTC unless
+the limit names a time zone.
 
 **When the bandwidth is used up** (`--bandwidth-action`) is one of:
 
@@ -122,6 +122,6 @@ elpanctl server traffic view
 ```
 
 The [server API](../integrations/server-api.md) has the same figures.
-Hours are kept for 14 days, days for 400 days, and months as long as the
+Hours are kept for 32 days, days for 400 days, and months as long as the
 account exists. Deleting an account deletes its history; the server's own days
 keep its bytes for 25 months.

@@ -45,7 +45,7 @@ measured. The provider may then give an account any storage limit up to
 the per-account ceiling, and new accounts are refused once the use reaches
 the pool.
 
-**Bandwidth** is one period, such as `fixed:1T/P1M`, 1 TB each calendar
+**Bandwidth** is one period, such as `anchored:1T/P1M`, 1 TB each calendar
 month. Without overselling, limits with other periods are converted by what
 they let through in the long run, and an account without a bandwidth limit
 fills the pool. With overselling, the pool fills with what the accounts
@@ -96,9 +96,8 @@ self-service on.
 
 **AI budget for its staff** (`--staff-ai-rate`) gives the provider's staff
 the AI Assistant in the provider panel, and is the most they may spend on
-it, all together. `fixed:5000000/P30D` is 5 MTOK ($5) every 30 days, in the
-notation of an [account's AI cost
-budget](../ai-features/ai-assistant.md#the-budget). Your server pays for it;
+it, all together. `anchored:5M/P1M` is 5 MTOK ($5) each calendar month, in the
+[rate limit notation](../accounts/rate-limit-notation.md). Your server pays for it;
 [AI Usage](../ai-features/ai-usage.md) shows what it cost.
 Empty, the staff have no assistant, and there is no unlimited budget.
 

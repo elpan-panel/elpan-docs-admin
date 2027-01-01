@@ -67,7 +67,7 @@ The server pays for its administrators' assistant, at the
 [models' prices](ai-models.md#what-a-call-costs), whatever the accounts'
 budgets. It has no limit unless you set one: **Administrators' AI budget**,
 in the notation of an account's AI cost budget ([The budget](ai-assistant.md#the-budget)),
-one budget shared by every administrator. `fixed:5000000/P30D` is 5 MTOK
+one budget shared by every administrator. `anchored:5M/P1M` is 5 MTOK
 ($5) every 30 days. When it is spent, a conversation stops until the window
 refills.
 

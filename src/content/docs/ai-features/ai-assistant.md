@@ -30,7 +30,7 @@ section, which leaves the models to AI Site Builder and to
 ## The budget
 
 Each account has an *AI cost budget*: how much the assistant may spend
-for it, in a rate-limiter notation with amounts in tokens, the unit AI
+for it, in the [rate limit notation](../accounts/rate-limit-notation.md) with amounts in tokens, the unit AI
 Site Builder counts in too. A token is a millionth of a US dollar of model
 cost, and the admin app shows 500,000 of them as `500 kTOK`:
 `fixed:500000/PT3H,fixed:5000000/P7D` is 500 kTOK ($0.50) every 3 hours

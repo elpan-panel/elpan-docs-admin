@@ -31,7 +31,7 @@ held to the provider's [allowance](../providers/allowance.md).
 | Limit (admin app) | `account edit` option | Default | Notes |
 | --- | --- | --- | --- |
 | **Storage limit** | `--storage-limit` | none | A [size](#sizes), such as `500Mi` or `10G`; empty for none. |
-| **Bandwidth limit** | `--bandwidth-limit` | none | In bytes, such as `fixed:100G/P1M`; empty for none. [Limit an account's bandwidth](../operations/bandwidth.md#limit-an-accounts-bandwidth). |
+| **Bandwidth limit** | `--bandwidth-limit` | none | In bytes, such as `anchored:100G/P1M`; empty for none. [Limit an account's bandwidth](../operations/bandwidth.md#limit-an-accounts-bandwidth). |
 | **When the bandwidth is used up** | `--bandwidth-action` | `websites` | `websites` stops the account's websites until there is more; `notify` stops nothing. |
 | **Process limit** | `--process-limit` | 64 | How many processes the account can run at once. |
 | **Memory limit** | `--memory-limit` | the host's sizing profile; 2 GiB on the standard profile | A [size](#sizes), such as `512Mi` or `2Gi`; empty in the form for none. |
@@ -39,7 +39,7 @@ held to the provider's [allowance](../providers/allowance.md).
 | **IO weight** | `--io-weight` | 100 | 10 to 1000. A relative weight against the other accounts, not an absolute rate. |
 | **Persistent services** | `--persistent-services`, `--persistent-services=off` | off | Whether the account's containers and other user services run without a session. |
 | **AI cost budget** | `--ai-rate-limit` | off | In tokens. Empty turns the AI features off for the account; `default` gives the panel's default budget. |
-| **AI Site Builder allowance** | `--builder-allowance` | none | In tokens: fixed windows, sliding windows or token buckets, such as `fixed:4000000/P30D`; empty for none. |
+| **AI Site Builder allowance** | `--builder-allowance` | none | In tokens: such as `anchored:4M/P1M`; empty for none. |
 | **AI Site Builder starting credits (tokens)** | `--builder-starting-credit-tokens` | 0 | Given once. |
 | **Outgoing script-mail limit** | `--script-mail-rate-limit` | `100/PT1H/300` | Always on. `default` uses the panel's default. |
 | **Mailing lists** | `--mailing-list-limit` | 100 | Empty for no limit. |
@@ -186,7 +186,7 @@ own programs never go to swap. To see what it finds for each account:
 ## The AI cost budget
 
 The account AI assistant spends money per request, so an account may use
-it only within a budget: the rate-limiter notation with amounts in tokens,
+it only within a budget: the [rate limit notation](rate-limit-notation.md) with amounts in tokens,
 the unit AI Site Builder counts in too (1 MTOK is $1 of model cost). A new
 account has none, and none means the assistant is off for the account. `account view` shows the budget, how much of it is left and when
 the window resets. The budget's notation and default and
@@ -198,7 +198,7 @@ month, whatever its limits, is on [AI Usage](../ai-features/ai-usage.md).
 ## AI Site Builder
 
 [AI Site Builder](../ai-features/site-builder/index.md) has a limit of its own,
-apart from the AI cost budget: an allowance in the rate-limiter notation,
+apart from the AI cost budget: an allowance in the [rate limit notation](rate-limit-notation.md),
 credits, or both, in tokens. An account with neither has no AI Site Builder. What a change
 of the allowance keeps, the grants and their order, and a reset are in
 [Allowance and credits](../ai-features/site-builder/allowance-and-credits.md).
@@ -247,8 +247,8 @@ account docs.
 The account's webhooks notify the holder's own systems of events in the
 account. **Webhook endpoints** caps how many endpoints the account can
 register; `0` turns the feature off for the account. The **Webhook delivery
-limit** paces the deliveries to all of them, in rate-limiter notation: over
-it, deliveries wait their turn and none is dropped. See
+limit** paces the deliveries to all of them, in the [rate limit
+notation](rate-limit-notation.md): over it, deliveries wait their turn and none is dropped. See
 [Webhooks](docset:account/integrations/webhooks)
 in the account docs. The server's own outgoing webhooks are a different
 thing: [Webhooks](../integrations/webhooks.md).
@@ -330,29 +330,3 @@ An account holder can host a [Matrix server](../websites/matrix-servers.md)
 for each mail domain of the account. The limit works as that of git servers
 does: 0 by default, and nothing is removed when it is lowered. A server
 with people connected keeps running, so give the account memory for it: about 50 MB to begin with, more for busy rooms.
-
-## The rate-limiter notation
-
-In the admin app, the bandwidth limit, the AI budget, AI Site Builder's
-allowance and the script-mail limit are an amount and a period, such as 4
-MTOK every 30 days;
-the period **Custom** takes the notation below instead. On the command
-line, in the server API and for the webhook delivery limit you always write
-the notation.
-
-The bandwidth limit, the AI budget, the script-mail limit, the webhook
-delivery limit, AI Site Builder's allowance and its free questions share it,
-with the duration in ISO 8601 (`PT1M` one minute, `PT1H` one hour, `P7D`
-seven days, `P1M` one month). An amount takes the suffixes of a
-[size](#sizes): `100G`, `4M`.
-
-| Form | Policy | Example |
-| --- | --- | --- |
-| `<limit>/<duration>` | Sliding window: at most this many in any such period. | `60/PT1M` |
-| `<limit>/<duration>/<burst>` | Token bucket: this many per period sustained, up to the burst at once. | `100/PT1H/300` |
-| `fixed:<limit>/<duration>` | Fixed window: the allowance refills when the period ends. | `fixed:10000/PT24H` |
-| several, separated by commas | All of them apply together. | `60/PT1M,2000/PT1H` |
-
-A fixed window of the bandwidth limit follows the calendar: `fixed:100G/P1M`
-starts again on the 1st, `fixed:20G/P1D` at midnight, in UTC. For the others a
-fixed window starts with the first use in it.
