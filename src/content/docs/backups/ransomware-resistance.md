@@ -1,6 +1,6 @@
 ---
 title: Ransomware resistance
-description: "What an attacker who takes over the server can and can't do to its backups, the four things that depends on, what to do after an attack, and what isn't covered."
+description: "What an attacker who takes over the server can and can't do to its backups, the four things that depends on, how the server checks it, what to do after an attack, and what isn't covered."
 sidebar:
   order: 1.8
 ---
@@ -46,18 +46,47 @@ server.
 [Protect the bucket](retention-and-pruning.md#protect-the-bucket) has the
 settings, and the wizard makes them all.
 
-## Check it
+## What the server checks
 
-Run this with the server's key, on any machine with the AWS CLI. The storage has
-to refuse:
+With its own key, the server tries what an attacker would: it writes a small
+file, `elpan-probe`, next to the backups, and tries to delete it and its
+version. It does that when you add, change or activate a location, once a day
+for the active one, and when you ask:
 
 ```
-aws s3api delete-object --endpoint-url https://<endpoint> \
-  --bucket <bucket> --key not-a-backup
+elpanctl backup location check <id>
 ```
 
-`AccessDenied` is the right answer. If the command succeeds, the key can
-delete: make another one.
+The location's page and `backup location view` have the result:
+
+- **Resists ransomware:** the key can't delete, and the bucket keeps old
+  versions.
+- **Does not resist ransomware:** the key can delete files or old versions, or
+  versioning is off. One of them is enough. With versioning off, a key that
+  can't delete can still overwrite every backup. Each reason comes with what to
+  do about it.
+- **Could not be checked:** the storage was out of reach, or its answer was
+  unclear. An earlier result stays, with its date.
+
+The server mails you, to [system mail](../mail/system-mail.md), when a
+location that resisted stops doing so. While the active location doesn't
+resist, [`elpan-check`](../operations/check-the-server.md) warns you.
+
+The check covers the first of the four points, and not all of it: it can't see
+how long the bucket keeps old versions. The other three are yours to check.
+
+### Accept a location that doesn't resist
+
+Some storage can't protect the backups, and a second copy elsewhere may be
+enough for you. Accept the location with a reason, on its page or with:
+
+```
+elpanctl backup location accept <id> --reason "<why>"
+```
+
+`elpan-check` then stops warning, and the location keeps its badge. If a later
+check finds another reason, or one you had repaired comes back, the warning
+returns. `backup location withdraw-acceptance <id>` takes it back.
 
 ## After an attack
 

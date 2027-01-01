@@ -93,7 +93,11 @@ The server mails you, to [system mail](../mail/system-mail.md), when:
 - an asset is more than a day late, counted from its last successful backup
   plus its interval;
 - a lock in the location blocks the backups and nothing on the server can
-  clear it.
+  clear it;
+- the location [stops resisting
+  ransomware](ransomware-resistance.md#what-the-server-checks);
+- the server has had accounts for a week and [no active
+  location](locations.md#a-server-without-backups).
 
 The first two are looked at every hour, and mailed when two looks in a row
 find them: at most one mail a day while it lasts, and one when the backups

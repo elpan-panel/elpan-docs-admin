@@ -117,8 +117,23 @@ the panel's reach.
 | `backup location edit <id> --description=...` | A new description. |
 | `backup location maintenance-command [<id>]` | You are setting up the host that expires and prunes the snapshots ([The maintenance host](retention-and-pruning.md#the-maintenance-host)). |
 | `backup location check-maintenance [<id>]` | You want to know that expired snapshots are being removed ([When the maintenance stops](retention-and-pruning.md#when-the-maintenance-stops)). |
-| `backup location check <id>` | You want to know that the server reaches the location with its keys. It gives up after a short time limit. |
+| `backup location check <id>` | You want to know that the server reaches the location with its keys, and that the location [resists ransomware](ransomware-resistance.md#what-the-server-checks). It gives up after a short time limit. |
+| `backup location accept <id> --reason=...` | The location doesn't resist ransomware and you [accept that](ransomware-resistance.md#accept-a-location-that-doesnt-resist). |
 | `backup location init [<id>]` | A registered location isn't initialized yet. It defaults to the active location, and on an initialized one it does nothing and says `initialized false`. |
+
+## A server without backups
+
+Without an active location, nothing is backed up. The home page of the admin
+app and [`elpan-check`](../operations/check-the-server.md) say so, and the
+server mails you once when it has had accounts for a week. If the server is
+meant to have none, for example because it is only for testing, say so:
+
+```
+elpanctl backup location accept none --reason "<why>"
+```
+
+The warnings stop, and the Backups page keeps the reason. Making a location
+active ends it.
 
 ## Other backup engines
 
@@ -128,6 +143,8 @@ maintained, in case they improve in the future.
 
 What they lack today, compared with rustic:
 
+- **Both** aren't [checked for ransomware
+  resistance](ransomware-resistance.md#what-the-server-checks).
 - **restic** locks the whole location while snapshots are forgotten and
   pruned on the [maintenance
   host](retention-and-pruning.md#the-maintenance-host), so a backup that

@@ -55,7 +55,9 @@ start](../backups/quick-start.md) has these steps in full.
    that can't delete ([The bucket and its
    key](../backups/locations.md#the-bucket-and-its-key)).
 2. Add the location in **Server → Backups → Add Backup Location**, with
-   **Rustic** as the engine and **Set as active backup location** on, or:
+   **Rustic** as the engine and **Set as active backup location** on. Its page
+   then says whether the backups there [resist
+   ransomware](../backups/ransomware-resistance.md#what-the-server-checks). Or:
 
    ```
    elpanctl backup location create rustic <description> \
