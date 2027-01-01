@@ -33,7 +33,7 @@ script, is in the account docs:
 | --- | --- |
 | A refused PHP script | Not logged as a refusal: the website's access log has the request, with status 200. |
 | An `.htaccess` line left out | The website's error log, `/home/<account>/log/error_log+<website>`: `AH10815` (below), at most once a minute per httpd process for each file and line. |
-| A PHP version the server does not have | The same log: `mod_php_fpm: handler php74 is not installed here; … runs with php85 instead`. |
+| A PHP version the server does not have | The same log: `mod_php_fpm: handler php74 is not installed here; … does not run`. |
 | A refused CGI program | `journalctl -t suexec`: `program owner … is neither the account owner …`, `directory is writable by the target user`, `file is writable by the target user`. |
 | A web permission change | `journalctl -t chwperm`, one line per change, from the panel too. |
 
@@ -82,10 +82,12 @@ part of `All` and switches `Indexes` off. An option left out keeps the
 value the folder inherits, so the `FollowSymLinks` rewrites need stays on.
 :::
 
-A PHP handler name the server does not have (`AddHandler php74 .php`
-without PHP 7.4, cPanel's `application/x-httpd-ea-php74` in a trusted
-file) runs the default PHP version, logged as above; the script's source
-is never sent.
+`AddHandler php74 .php` on a server without PHP 7.4 answers 503 with a page
+that says the PHP version is missing, logged as above. Add the version with
+the [older PHP versions](../installation/optional-features.md#older-php-versions),
+or have the account holder name another. A handler name of another panel
+(cPanel's `application/x-httpd-ea-php74` in a trusted file) runs the default
+PHP version. The script's source is never sent.
 
 `.ht*` files and `.user.ini` are never served: a request for one gets 403.
 `man elpan-httpd` has these rules with the rest of the web server's

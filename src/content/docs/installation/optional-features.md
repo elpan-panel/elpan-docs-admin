@@ -1,6 +1,6 @@
 ---
 title: Optional features
-description: "What an Elpan server can have beyond its core, and how to add it at the install or later: virus scanning, database engines, plaintext mail ports for old mail apps, the AI assistant, mailing lists, HTTP/3, FTP and SFTP, the DNS service, programming languages and Homebrew, SSH hardening, a DNS cluster, and a mail egress node on another machine."
+description: "What an Elpan server can have beyond its core, and how to add it at the install or later: virus scanning, database engines, plaintext mail ports for old mail apps, older PHP versions, the AI assistant, mailing lists, HTTP/3, FTP and SFTP, the DNS service, programming languages and Homebrew, SSH hardening, a DNS cluster, and a mail egress node on another machine."
 sidebar:
   order: 3
 ---
@@ -25,6 +25,7 @@ the new part is well.
 | [Virus scanning](#virus-scanning) | `elpan-clamav` | `--with-clamav` |
 | [MariaDB and PostgreSQL](#database-engines) | `elpan-userdb-mariadb-13`, `elpan-userdb-postgres-19` | `--with-databases=mariadb-13,postgres-19` |
 | [Plaintext mail ports](#plaintext-mail-ports) | `elpan-mail-plaintext-ports` | Add it later |
+| [Older PHP versions](#older-php-versions) | `elpan-php-legacy` | Add it later |
 
 ### Virus scanning
 
@@ -63,6 +64,26 @@ to let the ports in too.
 Anyone on the way between the app and the server can read them. Give these
 ports only to people whose app can't do otherwise, and remove the package
 once they have moved to a current one.
+:::
+
+### Older PHP versions
+
+Every server has the PHP versions that [php.net
+supports](https://www.php.net/supported-versions.php), 8.3 to 8.6. This
+package adds the ones past their end of life, for applications that can't run
+on a current one: 5.6, 7.4, 8.0, 8.1 and 8.2. PHP 5.6 comes with fewer
+extensions than the others, and with the Zend Guard Loader.
+
+Account holders choose one [for each
+directory](docset:account/development/php#choose-the-version-for-a-site), as
+they do any other version. A site that names a version the server doesn't have
+shows an error page instead of running, so install the package before you move
+in sites that need it.
+
+:::caution[PHP no longer fixes these versions]
+php.net publishes no security fixes for them. Keep them for the applications
+that need them, and remove the package once those have moved to a current
+version: a site that still names an old one then shows an error page.
 :::
 
 ## Installed unless the server is tiny
