@@ -93,6 +93,7 @@ docker run --rm --env-file elpan-backup-maint.env \
 | `expire` | Forgets this server's expired snapshots. | Every day |
 | `prune` | Frees the space of forgotten snapshots, for the whole location. | Every week |
 | `verify` | Looks for [damaged and overwritten files](verify.md), for the whole location. | Every week |
+| `copy` | Brings the backups to a [second place](second-copy.md), if you have one. | Every day |
 | `status` | Shows how many snapshots are current, expired or without an expiry, and changes nothing. | When you want to know |
 | `erase <path>...` | Deletes every snapshot of these paths, expired or not. | [An erasure request](#erase-an-accounts-backups) |
 | `legacy` | Applies the retention policy to snapshots without an expiry. | [After an upgrade](#snapshots-from-before-the-upgrade) |

@@ -195,6 +195,7 @@ sudo elpan-restore \
 | --- | --- |
 | `--recovery-kit <file>` | Read location metadata, server UUID, and encryption password from an exported recovery kit JSON file. |
 | `--engine rustic`, `--uri <url>`, `--access-key <key>`, `--credentials-file <file>` | Specify the backup location directly or from a JSON credentials file instead of a recovery kit. |
+| `--update-location` | Store the address, the key and the password of this restore in the server's active backup location. For a restore from another place than the server backed up to, such as [a second copy](second-copy.md#restore-from-the-copy). |
 | `--server-id <uuid>` | Select which server to restore when multiple servers share one bucket (auto-discovered when there is only one). |
 | `--at <ISO-8601>` | Point-in-time recovery cutoff applied to system files, the system database, and every account asset. |
 | `--dry-run` | Run preflight checks and print the restore plan without changing the host. |

@@ -77,8 +77,8 @@ how long the bucket keeps old versions. The other three are yours to check.
 
 ### Accept a location that doesn't resist
 
-Some storage can't protect the backups, and a second copy elsewhere may be
-enough for you. Accept the location with a reason, on its page or with:
+Some storage can't protect the backups, and [a second copy](second-copy.md)
+elsewhere may be enough for you. Accept the location with a reason, on its page or with:
 
 ```
 elpanctl backup location accept <id> --reason "<why>"
@@ -124,7 +124,8 @@ files that were added since.
 
 - **The storage account itself.** Whoever has its administrator key, or root
   on storage you run yourself, can delete everything. Turn on a second
-  sign-in step for the account.
+  sign-in step for the account, and keep [a second copy](second-copy.md) at
+  another provider.
 - **The maintenance host.** Its key can delete backups. The versioning rule
   gives you the same days to bring them back.
 - **The time since the last backup.** Work done after it is lost. Shorten

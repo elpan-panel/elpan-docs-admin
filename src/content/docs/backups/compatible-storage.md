@@ -98,8 +98,8 @@ The wizard does this by itself.
 
 Garage has no key that writes without deleting, and no versioning, so nothing
 stops an attacker on the server from deleting the backups. The wizard asks
-before it goes on. If you use Garage, keep a second copy that the server
-can't reach, such as filesystem snapshots of Garage's disks.
+before it goes on. If you use Garage, keep [a second copy](second-copy.md) at
+another place, which the server can't reach.
 
 For the same reason [`verify`](verify.md) finds an overwritten file only when it
 reads that part of the backups, and can't name a version to put back.

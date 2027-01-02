@@ -33,6 +33,7 @@ another host: the server never deletes a backup
 | [The backup schedule](schedule.md) | The defaults for the server and for a hosting plan, how far back they go, how many backups run at once, whether the server keeps up. |
 | [Retention and pruning](retention-and-pruning.md) | How long a snapshot is kept, protecting the bucket from an attacker on the server, and the host that removes old snapshots. |
 | [Verify the backups](verify.md) | The weekly job that finds damaged and overwritten files, what the server tells you of the maintenance, and what to do about damage. |
+| [A second copy](second-copy.md) | The backups at a second provider, which the server knows nothing of, and restoring from there. |
 | [Restore and recover](restore.md) | Restoring an asset in place, downloading a snapshot, and rebuilding a lost server with `elpan-restore`, which needs a free license slot first. |
 
 ## Where to manage them
