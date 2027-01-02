@@ -1,6 +1,6 @@
 ---
 title: The host system
-description: "What Elpan changes on the machine it is installed on: SELinux, firewalld, the repositories and the system resolver; process privacy, letting a monitoring agent of your own see processes and services, managing the system resolver yourself, changing an account's password as root, the log of files changed over FTP, and changing the password of the panel's own database."
+description: "What Elpan changes on the machine it is installed on: SELinux, firewalld, the repositories and the system resolver; what keeps accounts apart, each account's own /tmp and how to turn it off; process privacy, letting a monitoring agent of your own see processes and services, managing the system resolver yourself, changing an account's password as root, the log of files changed over FTP, and changing the password of the panel's own database."
 sidebar:
   order: 9.7
 ---
@@ -37,6 +37,8 @@ the server:
 - **File permissions.** Other users can't list an account's base directory
   (mode 711). Its home directory is open only to the account, its `-www`
   user and the web server.
+- **A file system of its own.** An account's programs have their own `/tmp`
+  and see no other account in `/home` ([below](#what-an-account-sees-of-the-disk)).
 - **Process privacy.** An account doesn't see other accounts' processes,
   logins or the state of system services ([below](#process-privacy)).
 - **Resource limits.** Memory, CPU, I/O weight and the number of processes,
@@ -45,6 +47,38 @@ the server:
   ([Outgoing traffic](firewall.md#outgoing-traffic)).
 - **The script gate.** A file that a website wrote doesn't run as a script
   ([Which scripts websites run](../websites/script-gate.md)).
+
+## What an account sees of the disk
+
+Every program of an account, whether a website's PHP, an app server, a
+container, a cron job or a shell, runs with a view of the file system that is
+the account's own:
+
+- `/tmp` and `/var/tmp` are `/home/<username>/private/tmp`. What is in it
+  counts in the account's storage, so an account can't fill the server's
+  `/tmp`, and a file unused for 10 days is deleted.
+- `/home` shows the account's own directory alone.
+- `/etc/hosts` is the server's, with the account's private address added as
+  `private.internal`. A line you add to the server's file reaches the accounts'
+  running programs within seconds.
+
+So an account holder's file in `/tmp` isn't in the `/tmp` you see as root:
+look in `/home/<username>/private/tmp`. And a file you put in `/tmp` for an
+account isn't where the account looks: put it in its home directory. To see
+what the account sees, be it: `su - <username>`.
+
+If a view can't be made, the program starts all the same, with the server's
+`/tmp`, and [`elpan-check`](check-the-server.md) fails with the reason. After
+the update that brings the views, what was already running gets its own when
+it's started again; `elpan-check` warns until then, and a reboot settles it
+for all. To turn the views off for every account, e.g. to find out whether
+one is behind a problem:
+
+```
+touch /etc/elpan/account-view.off    # and remove the file to turn them on
+```
+
+It applies to what starts from then on. `man elpan-account-view` has the rest.
 
 ## Process privacy
 

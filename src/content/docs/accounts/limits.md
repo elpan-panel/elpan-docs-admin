@@ -96,8 +96,9 @@ not of the account: [Database limits](../database/database-limits.md).
 
 ## Resources
 
-**Storage** counts everything in the account's home directory, its mail,
-its databases and its mailing list archives. The account's page and
+**Storage** counts everything in the account's home directory, its
+[`/tmp`](../operations/host-system.md#what-an-account-sees-of-the-disk), its
+mail, its databases and its mailing list archives. The account's page and
 `account view` show the usage against the limit, with the home directory,
 the databases and the archives apart.
 
