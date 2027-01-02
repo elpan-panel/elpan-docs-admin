@@ -89,9 +89,47 @@ or have the account holder name another. A handler name of another panel
 (cPanel's `application/x-httpd-ea-php74` in a trusted file) runs the default
 PHP version. The script's source is never sent.
 
-`.ht*` files and `.user.ini` are never served: a request for one gets 403.
-`man elpan-httpd` has these rules with the rest of the web server's
-configuration.
+`.ht*` files, `.user.ini`, and database dumps (`.sql`, `.sql.gz`, `.sql.zip`,
+`.sql.bz2`, `.sql.xz`, `.sql.tar.gz`, `.dump`, `.rdb`) are denied by default
+with 403. A site that intentionally publishes SQL files for download can
+re-enable them in a specific folder's `.htaccess` with an explicit
+`<FilesMatch>` `Require all granted` block. `man elpan-httpd` has these rules
+with the rest of the web server's configuration.
+
+## PHP `.user.ini` and locked directives
+
+Per-directory `.user.ini` files in web roots are disabled globally
+(`user_ini.filename` is cleared in `php-fpm.wrapper` and `php.ini`), because
+PHP-FPM reads them without checking who owns the file. In addition,
+`php-fpm.pool` locks `auto_append_file`, `output_handler`,
+`zlib.output_handler`, `mail.force_extra_parameters`,
+`unserialize_callback_func`, and `assert.callback` to `none` via
+`php_admin_value`, closing `auto_append_file` and callback bypasses of
+`prepend.php`. Account owners place PHP settings in `~/.config/php/` and
+`~/.config/php<VER>/`, and custom hooks in `~/.config/php/prepend.php`.
+
+## No-script folders
+
+A website can list relative paths under **No-Script Folders** (`spec.site.noScriptPaths`
+in the `vhosts` intent), and detected applications (WordPress
+`wp-content/uploads` and `wp-content/upgrade`, Drupal, Joomla, MediaWiki,
+phpBB, PrestaShop) add their upload folders automatically unless **Block
+Scripts in Application Upload Folders** is turned off on the website. For
+each path, `elpan-httpd-confgen` emits both a `<Directory>` `<FilesMatch>`
+block and a vhost `<LocationMatch>` block denying PHP and CGI scripts with
+403 (preventing a `.htaccess` inside the upload folder from re-enabling
+them), while serving non-script assets normally.
+
+## Local SSH isolation for website users
+
+Website companion users (`<account>-www`) are blocked by `elpan-firewall`
+(`www_uids` set in `rules.nft`) from connecting to the host's local SSH port
+(`$ssh_ports` on any local IPv4/IPv6 address), and `elpan-ssh` ships
+`/etc/ssh/sshd_config.d/06-elpan-deny-www.conf` (`DenyUsers *-www`).
+ProFTPD SFTP on `127.0.0.1:2222` (used by WordPress **File transfer**),
+remote SSH/SFTP (`pecl-ssh2`), primary account owners, and `root` are
+unaffected. An operator can add a per-host exception in
+`/etc/elpan/firewall/output.d/`.
 
 A PHP handler is recognised by its name (`php*`, `application/x-*php*`),
 which covers every handler Elpan installs and those cPanel and other panels
