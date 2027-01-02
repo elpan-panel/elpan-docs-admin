@@ -91,7 +91,7 @@ menu, so this table says where each screen is covered.
 | | **Sign-in Help Requests** | [Sign-in Help Requests](../accounts/sign-in-help-requests.md) |
 | **Server** | **Hosts**, **Services** | [Hosts and services](../dns-and-addresses/hosts-and-services.md) |
 | | **Database Servers** | [Database limits](../database/database-limits.md) |
-| | **Backups** | [Backup locations](../backups/locations.md) |
+| | **Backups** | [Backup locations](../backups/locations.md), [the backup schedule](../backups/schedule.md) |
 | | **Shared IP Address Groups** | [Shared IP Address Groups](../dns-and-addresses/shared-ip-address-groups.md) |
 | | **Configuration** | [Server configuration](../operations/server-configuration.md) |
 | | **Web Application Firewall** | [Web application firewall](../websites/web-application-firewall.md) |

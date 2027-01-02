@@ -77,7 +77,8 @@ start](../backups/quick-start.md) has these steps in full.
    grows.
 
 Every account, database and mailbox you add later is backed up by itself.
-[What is backed up](../backups/what-is-backed-up.md) has the intervals.
+[What is backed up](../backups/what-is-backed-up.md) has the intervals, and
+[The backup schedule](../backups/schedule.md) says how to change them.
 
 ## AI assistant
 

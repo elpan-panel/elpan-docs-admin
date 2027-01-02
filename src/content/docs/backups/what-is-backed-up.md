@@ -1,17 +1,18 @@
 ---
 title: What is backed up
-description: The assets the server backs up, their intervals, retention and exclusions, the schedule that runs the backups, backing up by hand, and what happens to the backups of a deleted account.
+description: The assets the server backs up, their intervals, retention and exclusions, backing up by hand, and what happens to the backups of a deleted account.
 sidebar:
   order: 3
 ---
 
 The panel creates the assets itself: one for each account's home directory,
 one for each database and mailbox, one for its own database, and one for the
-server's system files. Each asset has its own interval and retention policy.
+server's system files. Unless you [change the schedule](schedule.md), they are
+backed up like this:
 
 | Asset | What it backs up | Interval | Keeps | Leaves out |
 | --- | --- | --- | --- | --- |
-| **Home directory** | `/home/<account>` | 3 days | 1 latest, 7 daily, 4 weekly, 6 monthly | Caches, `tmp/` and `*.tmp`, logs, the trash |
+| **Home directory** | `/home/<account>` | 1 day | 1 latest, 7 daily, 4 weekly, 6 monthly | Caches, `tmp/` and `*.tmp`, logs, the trash |
 | **Database** | A SQL dump written before each run | 7 days | 1 latest, 4 weekly, 2 monthly | |
 | **Domain user** (mailbox) | The domain user's mail location | 3 days | 1 latest, 7 daily, 4 weekly | Dovecot index files, the Spam and Trash folders, Maildir `tmp/` |
 | **System database** | The panel's own PostgreSQL database (accounts, DNS, certificates, DKIM and OIDC keys) | 1 day | 1 latest, 7 daily, 4 weekly | |
@@ -22,8 +23,8 @@ too.
 
 :::caution[A database is backed up once a week]
 The interval is also how much you can lose: up to seven days of a shop's
-orders, or three days of files and mail. Shorten it for what changes every
-day ([Change the interval](#change-the-interval)).
+orders, or three days of mail. Shorten it for what changes every day, for the
+whole server or a hosting plan ([The backup schedule](schedule.md)).
 :::
 
 Non-SQL (Valkey) databases are transient caches and are not dumped; their
@@ -34,32 +35,6 @@ A failed run records the error on the asset and tries again two hours
 later. `backup asset list --last-failed` lists the assets whose last run
 failed, and `backup asset view <uuid>` shows one with its error, last run
 and next earliest backup.
-
-### Change the interval
-
-```
-elpanctl backup asset set-interval <uuid> <seconds>
-elpanctl backup asset set-retention <uuid> --keep-daily=<n> --keep-weekly=<n> --keep-monthly=<n>
-```
-
-The interval is in seconds: 86400 is a day, and 0 takes the asset off the
-schedule. Daily backups need a `--keep-daily` too. There is no default for
-the whole server to change; to back up every database that exists now daily,
-and keep a week of them:
-
-```
-elpanctl backup asset list --type=database --format=tsv --no-header | cut -f1 |
-  while read -r id; do
-    elpanctl backup asset set-interval "$id" 86400 </dev/null
-    elpanctl backup asset set-retention "$id" --keep-daily=7 </dev/null
-  done
-```
-
-A new retention policy applies to the snapshots taken from then on
-([How long a snapshot is kept](retention-and-pruning.md#how-long-a-snapshot-is-kept)).
-
-A database made later starts at seven days again, so run it again from time
-to time.
 
 ## Incremental backups and deduplication
 

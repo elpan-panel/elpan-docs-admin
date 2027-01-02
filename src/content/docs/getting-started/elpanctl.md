@@ -65,7 +65,7 @@ The namespaces, by what they are about:
 | `server` | The server itself: `server view` and `server edit`, admin users, server API keys, sign-in help requests, the address mail leaves from, telemetry, the AI models and what they cost (`server ai`, [AI models](../ai-features/ai-models.md), [AI Usage](../ai-features/ai-usage.md)). |
 | `license` | The server's [license](../operations/license.md). |
 | `dns`, `certificate` | DNS publication and inspection, whether the server has a [DNS service](../dns-and-addresses/server-without-dns.md) and where its own zone is, and importing [dynamic hosts](../dns-and-addresses/dynamic-hosts.md); the server's place in a [DNS cluster](docset:fleet/dns-cluster/); certificates and the ACME accounts that issue them. |
-| `backup`, `database` | [Backup locations](../backups/locations.md), assets and snapshots; accounts' databases. |
+| `backup`, `database` | [Backup locations](../backups/locations.md), [the schedule](../backups/schedule.md), assets and snapshots; accounts' databases. |
 | `waf` | The [web application firewall](../websites/web-application-firewall.md). |
 | `task` | Long jobs: list them, follow one ([below](#long-jobs)). |
 | `webapp` | The web applications across all accounts: the inventory and its scans, installing, mass upgrades and remediation, the release feeds and advisory sources ([Web Applications](../websites/web-applications.md)). |

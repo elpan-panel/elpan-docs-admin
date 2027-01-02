@@ -25,13 +25,13 @@ and restores work all the same.
 ## How long a snapshot is kept
 
 When the server takes a snapshot, it works out from the asset's
-[retention policy](what-is-backed-up.md) when the snapshot expires, and
+[retention policy](schedule.md#how-far-back-it-goes) when the snapshot expires, and
 records that in the snapshot. The first snapshot of a day is kept for as
 many days as the policy keeps daily snapshots, the first of a week for as
 many weeks, the first of a month for as many months, and the longest of
 these counts, with one more day, week or month to spare. An asset that is
 backed up less than once a day still keeps that many snapshots: 7 daily
-snapshots of a home directory, taken every 3 days, go back three weeks.
+snapshots of a mailbox, taken every 3 days, go back three weeks.
 Days begin at 00:00 UTC.
 
 The server can't change the expiry afterwards, so a new retention policy

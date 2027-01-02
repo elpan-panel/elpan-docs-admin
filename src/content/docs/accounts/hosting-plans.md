@@ -33,6 +33,11 @@ defaults for a new account; on the command line a limit left out of a plan,
 or taken out with `--unset=<limit>` (`--unset=memoryLimit`), gives the
 server's default for a new account when the plan is applied.
 
+A plan can also say [how often its accounts are backed
+up](../backups/schedule.md#for-the-accounts-of-a-hosting-plan) and how many
+snapshots are kept. That is no limit: an account off the plan follows the
+server's default again.
+
 ## Put an account on a plan
 
 **Hosting plan** on the **Create Account** form and on the account's
@@ -87,7 +92,7 @@ the others change.
 
 An edit that changes one of an account's limits takes the account off its
 plan: it keeps the limits it then has, and the plan's later changes no
-longer reach it. Putting it back on the plan, or on another, gives it that
+longer reach it. Its backups follow the server's default schedule. Putting it back on the plan, or on another, gives it that
 plan's limits again. The same happens through the server API and a
 billing system: a WHMCS product on a plan sends only the plan's name, and
 a limit sent beside it takes the account off

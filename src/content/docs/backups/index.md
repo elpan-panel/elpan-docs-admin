@@ -29,7 +29,8 @@ another host: the server never deletes a backup
 | [Ransomware resistance](ransomware-resistance.md) | What an attacker on the server can and can't do to the backups, what that depends on, and what to do after an attack. |
 | [Create the bucket with the AWS CLI](bucket-with-aws-cli.md) | The bucket and its two keys as commands for a script, on AWS, Wasabi and other storage with an IAM API. |
 | [Backup locations](locations.md) | The engine, the bucket and its key, the encryption password and the recovery kit, the active location. |
-| [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, the schedule, backing up by hand, deleted accounts. |
+| [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, backing up by hand, deleted accounts. |
+| [The backup schedule](schedule.md) | The defaults for the server and for a hosting plan, how far back they go, how many backups run at once, whether the server keeps up. |
 | [Retention and pruning](retention-and-pruning.md) | How long a snapshot is kept, protecting the bucket from an attacker on the server, and the host that removes old snapshots. |
 | [Verify the backups](verify.md) | The weekly job that finds damaged and overwritten files, what the server tells you of the maintenance, and what to do about damage. |
 | [Restore and recover](restore.md) | Restoring an asset in place, downloading a snapshot, and rebuilding a lost server with `elpan-restore`, which needs a free license slot first. |
@@ -37,9 +38,10 @@ another host: the server never deletes a backup
 ## Where to manage them
 
 - **Server → Backups** in the admin app: adding, attaching and editing
-  backup locations, and choosing the active one.
-- `elpanctl backup location` for the locations, `elpanctl backup asset` for
-  the assets and their snapshots, and `elpanctl backup run` to back up
+  backup locations, choosing the active one, and the schedule.
+- `elpanctl backup location` for the locations, `elpanctl backup schedule`
+  for the defaults, `elpanctl backup asset` for the assets and their snapshots,
+  and `elpanctl backup run` to back up
   everything that is due now.
 - The [server API](../integrations/server-api.md), under
   `/api/v1/backup-locations` and the backup endpoints of an account, for

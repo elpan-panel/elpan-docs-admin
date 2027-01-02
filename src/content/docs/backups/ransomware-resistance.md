@@ -128,5 +128,5 @@ files that were added since.
 - **The maintenance host.** Its key can delete backups. The versioning rule
   gives you the same days to bring them back.
 - **The time since the last backup.** Work done after it is lost. Shorten
-  the [interval](what-is-backed-up.md#change-the-interval) of what changes
+  the [interval](schedule.md) of what changes
   every day.
