@@ -1,12 +1,14 @@
 ---
 title: Restore and recover
-description: Restoring an asset from a snapshot in place, downloading a snapshot as a tar archive, and rebuilding a lost server with elpan-restore.
+description: Restoring an asset from a snapshot in place, restoring files, mail folders or a database out of one without touching the rest, downloading a snapshot as a tar archive, and rebuilding a lost server with elpan-restore.
 sidebar:
   order: 5
 ---
 
 A restore puts a snapshot back over the asset it came from, on the same
-server. To take files elsewhere, download the snapshot instead. When the
+server. For less than the whole asset, restore [parts of the
+snapshot](#restore-parts-of-a-snapshot); for a copy to take elsewhere,
+[download it](#download-a-snapshot). When the
 whole server is lost, `elpan-restore` rebuilds a freshly installed EL10 Elpan
 server from the backup location.
 
@@ -27,7 +29,8 @@ account or a type ([What is backed up](what-is-backed-up.md)), and
 A database is dropped and loaded again whole. In a home directory or a
 mailbox, files created after the snapshot stay unless you pass `--clean`,
 which deletes the files the snapshot doesn't have; use it to recover from
-a compromised site. For one file, download the snapshot instead.
+a compromised site. For one file or folder,
+[restore only that](#restore-parts-of-a-snapshot).
 :::
 
 `--clean` keeps what the backup
@@ -60,6 +63,54 @@ their number, its `message` says so, and the webhook has the severity
 extension that the database's user may not create. MariaDB stops at the first
 statement that fails, and the restore fails. `elpanctl database restore` works
 the same way: its answer has `errors` and `firstErrors`.
+
+## Restore parts of a snapshot
+
+For files and folders of a home directory, mail folders of a mailbox, a
+database without touching the present one, and files of the system. It needs a
+location of the `rustic` engine. Account holders do the same with their own
+assets, from their panel.
+
+Look first. The first command lists one folder of the snapshot, or the mail
+folders of a mailbox; the second says what a restore would do, and changes
+nothing:
+
+```
+elpanctl backup asset snapshot files <uuid> <identifier> [<path>]
+elpanctl backup asset preview-restore <uuid> <identifier> --path=<path>...
+elpanctl backup asset restore <uuid> <identifier> --path=<path>...
+```
+
+Without a destination, each part goes back where it was. A restore that would
+replace something is refused, and changes nothing, until you add `--replace`. A
+folder keeps the files that the snapshot doesn't have. What is replaced isn't
+kept.
+
+| What | Where it can go |
+| --- | --- |
+| Files and folders of a home | Where they were; `--to=<folder>`; or `--new-folder`, which makes one in `restored/` in the home |
+| Mail folders of a mailbox | Where they were, or `--new-folder`. Only messages that are missing are added, so it's safe while mail arrives, and never needs `--replace`. |
+| A database | `--new-database=<name>`, which makes one in the same account, on its own server or the one `--database-server` names |
+| System files, the panel's own database | `--to=<folder>`, never where they were |
+
+- **`--to` a folder outside the account's home** is for root on the server
+  itself: with a profile from another machine, `--to` stays in the home. Every
+  directory on the way to it must be one that only root can change, so `/root`
+  is good and another account's home is not. What is restored there is closed to everybody
+  but root, since a snapshot of the system files has keys and passwords in it.
+  Delete it when you are done.
+- **Nothing of the system is put in place for you.** Compare a file of `/etc`
+  with the present one and copy it yourself. The panel's database comes as a
+  dump, for looking something up.
+- **A git server's, a Matrix server's or containers' data** can't go back in
+  place in parts: its files would be of different days. Use another folder.
+- **A new database has its own login and password**, which the account holder
+  finds in the panel. MariaDB's scheduled events run in it too, as soon as it
+  is there. When the restore fails, the new database is removed again.
+
+The task says what became of each part. It counts as failed when one of them
+couldn't be restored, or not all of it, even if the others were:
+`elpanctl task show <id>` lists them.
 
 ## Download a snapshot
 

@@ -221,7 +221,8 @@ the advisory sources ([Web Applications](../websites/web-applications.md),
 | --- | --- |
 | `GET`, `POST /api/v1/backup-locations`, `GET`, `PATCH`, `DELETE …/{id}`, `POST …/{id}/checks`, `POST …/attachments`, `POST …/maintenance-checks` | The backup locations, and checks or attachments of them. |
 | `GET /api/v1/backup-assets`, `GET …/{id}`, `GET …/{id}/snapshots` | What the server backs up, and the snapshots of one asset. |
-| `POST /api/v1/backup-assets/{id}/backups`, `POST …/{id}/restores` | Back one asset up now; restore a snapshot of it. |
+| `GET …/{id}/snapshots/{snapshot}/files`, `GET …/{id}/snapshots/{snapshot}/restore-preview` | What is in a snapshot, and what restoring parts of it would do. |
+| `POST /api/v1/backup-assets/{id}/backups`, `POST …/{id}/restores` | Back one asset up now; restore a snapshot of it, or [parts of one](../backups/restore.md#restore-parts-of-a-snapshot). |
 | `POST /api/v1/accounts/{username}/backups` | Back every asset of an account up now. |
 | `GET /api/v1/backup-tasks/{id}` | A backup or a restore, to poll. |
 
