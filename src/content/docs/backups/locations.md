@@ -55,7 +55,10 @@ delete them:
 
 The server never deletes a snapshot. Another host does, with a key of its
 own: [Retention and pruning](retention-and-pruning.md) has the setup, and
-what versioning is for.
+what versioning is for. That key also lists and reads old versions
+(`s3:ListBucketVersions`, `s3:GetObjectVersion`), to [find overwritten
+files](verify.md#the-maintenance-keys-rights). Never give those rights to the server's
+key.
 
 ## Create a location
 
@@ -115,10 +118,11 @@ the panel's reach.
 | `backup location attach rustic <description> --param uri=... --param accessKeyId=... --param accessKeySecret=... --param password=-` | The location already exists, e.g. on a replacement server after the old one was lost. It checks that the location opens, without initializing it again. |
 | `backup location edit <id> --param uri=... --param accessKeyId=... --param accessKeySecret=...` | The location moved to another bucket or endpoint, or its keys were replaced. The new values are checked before they are saved; a secret you leave out keeps its stored value, except that a changed `uri` needs `accessKeySecret` again. |
 | `backup location edit <id> --description=...` | A new description. |
-| `backup location maintenance-command [<id>]` | You are setting up the host that expires and prunes the snapshots ([The maintenance host](retention-and-pruning.md#the-maintenance-host)). |
+| `backup location maintenance-command [<id>]` | You are setting up the host that expires, prunes and verifies the snapshots ([The maintenance host](retention-and-pruning.md#the-maintenance-host)). |
 | `backup location check-maintenance [<id>]` | You want to know that expired snapshots are being removed ([When the maintenance stops](retention-and-pruning.md#when-the-maintenance-stops)). |
-| `backup location check <id>` | You want to know that the server reaches the location with its keys, and that the location [resists ransomware](ransomware-resistance.md#what-the-server-checks). It gives up after a short time limit. |
+| `backup location check <id>` | You want to know that the server reaches the location with its keys, and that the location [resists ransomware](ransomware-resistance.md#what-the-server-checks) and [what its maintenance reports](verify.md#what-the-server-tells-you). It gives up after a short time limit. |
 | `backup location accept <id> --reason=...` | The location doesn't resist ransomware and you [accept that](ransomware-resistance.md#accept-a-location-that-doesnt-resist). |
+| `backup location accept-maintenance <id> --reason=...` | You [leave a maintenance job out](verify.md#leave-a-job-out-on-purpose) on purpose. |
 | `backup location init [<id>]` | A registered location isn't initialized yet. It defaults to the active location, and on an initialized one it does nothing and says `initialized false`. |
 
 ## A server without backups
@@ -144,7 +148,9 @@ maintained, in case they improve in the future.
 What they lack today, compared with rustic:
 
 - **Both** aren't [checked for ransomware
-  resistance](ransomware-resistance.md#what-the-server-checks).
+  resistance](ransomware-resistance.md#what-the-server-checks), and have no
+  [`verify`](verify.md). Of their maintenance the server sees only the expired
+  snapshots that are left.
 - **restic** locks the whole location while snapshots are forgotten and
   pruned on the [maintenance
   host](retention-and-pruning.md#the-maintenance-host), so a backup that

@@ -79,7 +79,8 @@ with the `Admin` action. You can turn the option off again after the setup.
 The community edition was archived in 2026 and gets no security updates.
 An existing MinIO works, but choose something else for a new one.
 
-On MinIO, `s3:DeleteObject` covers old versions as well. If you make the
+On MinIO, `s3:DeleteObject` covers old versions as well, and `s3:ListBucket`
+covers the list of them. If you make the
 maintenance key by hand, add this statement to its policy, so that the key
 can't remove them:
 
@@ -99,6 +100,9 @@ Garage has no key that writes without deleting, and no versioning, so nothing
 stops an attacker on the server from deleting the backups. The wizard asks
 before it goes on. If you use Garage, keep a second copy that the server
 can't reach, such as filesystem snapshots of Garage's disks.
+
+For the same reason [`verify`](verify.md) finds an overwritten file only when it
+reads that part of the backups, and can't name a version to put back.
 
 The wizard needs the address of the administration API and its token
 (`admin_token`) beside the address of the S3 API.

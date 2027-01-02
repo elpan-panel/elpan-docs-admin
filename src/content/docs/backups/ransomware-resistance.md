@@ -20,7 +20,7 @@ server.
 | They try to | What happens |
 | --- | --- |
 | Delete the backups | The storage refuses. |
-| Overwrite them | It works, but the storage keeps the version before. You can bring it back for as long as the lifecycle rule keeps old versions, 30 days with the wizard. |
+| Overwrite them | It works, but the storage keeps the version before. You can bring it back for as long as the lifecycle rule keeps old versions, 30 days with the wizard. The weekly [`verify`](verify.md) finds it. |
 | Make the backups expire sooner | They can't: each snapshot carries its own expiry, and the server can't change it. |
 | Stop the backups, and wait for the old ones to expire | Expiry [stops too](retention-and-pruning.md#when-the-server-stops-backing-up) once the newest snapshot is three days old. |
 | Let the server back up damaged or encrypted files | The older snapshots stay as they were, until they expire. |
@@ -92,12 +92,13 @@ returns. `backup location withdraw-acceptance <id>` takes it back.
 
 1. **Disable the server's key** at the storage, so that nothing more can be
    written or read with it. Don't delete anything in the bucket.
-2. **Stop both maintenance jobs** until you are done, so that no snapshot
-   expires while you work.
+2. **Stop `expire` and `prune`** on the maintenance host until you are done, so
+   that no snapshot expires while you work.
 3. **Find the last good moment.** Look for when the attacker came in, not
    for when the damage showed.
 4. **If backups were overwritten,** bring back the versions from before that
-   moment with your storage's own tools and the administrator key.
+   moment with your storage's own tools and the administrator key. `verify`
+   [names them](verify.md#when-backups-are-damaged).
 5. **Rebuild on a new machine** with a new key for the server, made with the
    same policy, and a cutoff before the attack:
 

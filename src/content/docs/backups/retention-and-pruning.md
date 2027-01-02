@@ -1,6 +1,6 @@
 ---
 title: Retention and pruning
-description: How each snapshot gets its expiry when it is taken, why the server never deletes one, and the elpan-backup-maint image that expires and prunes snapshots from another host.
+description: How each snapshot gets its expiry when it is taken, why the server never deletes one, and the elpan-backup-maint image that expires, prunes and verifies snapshots from another host.
 sidebar:
   order: 4
 ---
@@ -8,12 +8,14 @@ sidebar:
 The server only adds to a backup location: it takes snapshots and reads
 them back, and never deletes one. Its key therefore needs no permission to
 delete, and an attacker who takes over the server can't delete your backups
-with it. Two jobs are left for another host, the *maintenance host*:
+with it. Three jobs are left for another host, the *maintenance host*:
 
 - **Expiry** forgets the snapshots whose time has passed. It needs no
   settings: each snapshot carries its own expiry.
 - **Pruning** frees the space in the bucket that no remaining snapshot
   uses.
+- **[Verifying](verify.md)** reads the backups back, to find damage before you
+  need them.
 
 :::caution[Set up the maintenance host]
 Until it runs, nothing is ever removed and the bucket only grows. Backups
@@ -89,7 +91,8 @@ docker run --rm --env-file elpan-backup-maint.env \
 | Command | What it does | When |
 | --- | --- | --- |
 | `expire` | Forgets this server's expired snapshots. | Every day |
-| `prune` | Frees the space of forgotten snapshots, for the whole location. | Every week or month |
+| `prune` | Frees the space of forgotten snapshots, for the whole location. | Every week |
+| `verify` | Looks for [damaged and overwritten files](verify.md), for the whole location. | Every week |
 | `status` | Shows how many snapshots are current, expired or without an expiry, and changes nothing. | When you want to know |
 | `erase <path>...` | Deletes every snapshot of these paths, expired or not. | [An erasure request](#erase-an-accounts-backups) |
 | `legacy` | Applies the retention policy to snapshots without an expiry. | [After an upgrade](#snapshots-from-before-the-upgrade) |
@@ -100,9 +103,11 @@ maintenance host, with the env file in `/root`:
 ```
 15 5 * * * docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 expire
 45 5 * * 0 docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 prune
+15 6 * * 3 docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 verify
 ```
 
-Both can run while the server backs up or restores.
+They can run while the server backs up or restores, but not two of them at once:
+`verify` would take for damage what `prune` is removing.
 
 ### When the server stops backing up
 
@@ -117,10 +122,12 @@ the env file of the old one, for example to `100000`.
 
 ### When the maintenance stops
 
-The server can't see the maintenance host, but it sees the snapshots that
-host leaves behind. Once a day it counts those that expired more than seven
-days ago, and any at all mean that `expire` doesn't run. The location's
-page in the panel says so, and [`elpan-check`](../operations/check-the-server.md)
+The jobs report to the server how they ended, and it [warns
+you](verify.md#what-the-server-tells-you) when one fails or stops.
+
+It also looks at the snapshots themselves. Once a day it counts those that
+expired more than seven days ago, and any at all mean that `expire` doesn't run
+for this server. The location's page in the panel says so, and [`elpan-check`](../operations/check-the-server.md)
 warns about it. To look at once:
 
 ```

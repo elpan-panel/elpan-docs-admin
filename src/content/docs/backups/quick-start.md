@@ -6,7 +6,8 @@ sidebar:
 ---
 
 Three steps: a bucket with two keys, the backup location on the server, and
-a daily job on another machine that removes expired snapshots.
+jobs on another machine that remove expired snapshots and check that the
+backups can be read.
 
 The server gets a key that can't delete, so an attacker who takes it over
 can't delete your backups ([Ransomware
@@ -47,7 +48,7 @@ server. Then it makes the bucket, tests that the server's key can't delete,
 and shows two commands to run on the server. The env file with the
 maintenance key ends up in `/root/elpan-backup`.
 
-Two things are left to you: add the two jobs it prints to the maintenance
+Two things are left to you: add the jobs it prints to the maintenance
 host's crontab, and [save the recovery kit](#save-the-recovery-kit).
 
 The rest of this page is the same setup by hand.
@@ -96,12 +97,12 @@ commands](bucket-with-aws-cli.md) do all of this section.
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": "s3:ListBucket",
+      "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
       "Resource": "arn:aws:s3:::<bucket>"
     },
     {
       "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Action": ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject", "s3:DeleteObject"],
       "Resource": "arn:aws:s3:::<bucket>/*"
     }
   ]
@@ -109,7 +110,8 @@ commands](bucket-with-aws-cli.md) do all of this section.
 ```
 
 It has no `s3:DeleteObjectVersion`, so even this key can't remove the older
-versions. Only the lifecycle rule does.
+versions. Only the lifecycle rule does. It can list and read them, to [find
+overwritten files](verify.md): the server's key must not.
 
 ## Set up the server with elpanctl
 
@@ -183,20 +185,23 @@ The server never deletes a snapshot. The maintenance host does.
      ghcr.io/elpan-panel/elpan-backup-maint:1 status
    ```
 
-4. Add the two jobs to root's crontab there: `expire` removes expired
-   snapshots every day, and `prune` frees their space every week.
+4. Add the three jobs to root's crontab there: `expire` removes expired
+   snapshots every day, `prune` frees their space every week, and `verify`
+   reads a part of the backups every week, to find damage. Look first whether your
+   storage [bills for downloads](verify.md#what-it-downloads). Don't let two jobs
+   run at once.
 
    ```
    15 5 * * * docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 expire
    45 5 * * 0 docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 prune
+   15 6 * * 3 docker run --rm --env-file /root/elpan-backup-maint.env -v elpan-backup-maint-cache:/cache ghcr.io/elpan-panel/elpan-backup-maint:1 verify
    ```
 
-If the jobs stop, no backup is lost, but the bucket keeps growing. The
-location's page in the admin app and
-[`elpan-check`](../operations/check-the-server.md) warn you about it.
+The server [warns you](verify.md#what-the-server-tells-you) when a job fails or
+stops, and when `verify` finds damage.
 
 ## Next
 
 - [Try a restore](restore.md#download-a-snapshot) before you need one.
-- [Backup locations](locations.md) and [Retention and
-  pruning](retention-and-pruning.md) have the details of each step.
+- [Backup locations](locations.md), [Retention and
+  pruning](retention-and-pruning.md) and [Verify the backups](verify.md) have the details of each step.

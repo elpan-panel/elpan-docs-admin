@@ -105,7 +105,9 @@ cat > server.json <<JSON
 }
 JSON
 
-sed 's/"s3:PutObject"/"s3:PutObject", "s3:DeleteObject"/' server.json > maintenance.json
+sed -e 's/"s3:ListBucket"/["s3:ListBucket", "s3:ListBucketVersions"]/' \
+  -e 's/"s3:PutObject"/"s3:GetObjectVersion", "s3:PutObject", "s3:DeleteObject"/' \
+  server.json > maintenance.json
 
 for role in server maintenance; do
   user="elpan-backup-$SERVER-$role"
@@ -117,6 +119,9 @@ for role in server maintenance; do
     --query 'AccessKey.[AccessKeyId,SecretAccessKey]' --output text > "$role.key")
 done
 ```
+
+Only the maintenance key can list and read old versions, which it does to [find
+overwritten files](verify.md).
 
 On Ceph, which has no policies of their own, put this in the loop in place of
 the `policy=` and `attach-user-policy` commands:
@@ -183,7 +188,7 @@ ssh -n "root@$HOST" "elpanctl backup location maintenance-command $location \
 Then:
 
 1. Move `elpan-backup-maint.env` to the machine that runs the maintenance,
-   and add [its two jobs](quick-start.md#run-the-maintenance-off-the-server)
+   and add [its jobs](quick-start.md#run-the-maintenance-off-the-server)
    there.
 2. Put `recovery-kit.json` and `server.key` in a password manager or an
    offline vault. Without the encryption password in the kit, nobody can

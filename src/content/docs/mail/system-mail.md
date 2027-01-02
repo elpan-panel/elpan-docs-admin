@@ -54,7 +54,7 @@ it is written into configuration, and the panel refuses it.
 | A copy of every `abuse@<domain>` report | Each hosted domain, see below. |
 | A rule-started [Outgoing Mail Quarantine](./outgoing-quarantine.md), and each would-be quarantine of a rule in Observe mode | The panel. |
 | An account's request for help signing in ([Sign-in Help Requests](../accounts/sign-in-help-requests.md)) | The panel. |
-| A change of the state of the server's [license](../operations/license.md#states), a lock in a [backup location](../backups/locations.md) that you have to clear, and [backups that fail, aren't made or stop resisting ransomware](../backups/what-is-backed-up.md#when-backups-fail). | The panel. |
+| A change of the state of the server's [license](../operations/license.md#states), a lock in a [backup location](../backups/locations.md) that you have to clear, and [backups that fail, aren't made or stop resisting ransomware](../backups/what-is-backed-up.md#when-backups-fail), and [damaged backups or maintenance that fails or stops](../backups/verify.md#what-the-server-tells-you). | The panel. |
 | The domains whose [mail relayed to the holder's own server](./relay-to-own-server.md) has waited for more than six hours, at most once a day. | The panel. |
 | Certificates that end soon, and names that can't get one ([Who is told about a problem](../certificates/index.md#who-is-told-about-a-problem)) | The panel. |
 | New security advisories for the applications on the accounts' sites, and for a plugin the panel put there itself ([Advisories](../websites/web-applications.md#advisories)) | The panel. |

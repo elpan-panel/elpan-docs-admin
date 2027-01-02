@@ -31,6 +31,7 @@ another host: the server never deletes a backup
 | [Backup locations](locations.md) | The engine, the bucket and its key, the encryption password and the recovery kit, the active location. |
 | [What is backed up](what-is-backed-up.md) | The assets, their intervals and retention, the schedule, backing up by hand, deleted accounts. |
 | [Retention and pruning](retention-and-pruning.md) | How long a snapshot is kept, protecting the bucket from an attacker on the server, and the host that removes old snapshots. |
+| [Verify the backups](verify.md) | The weekly job that finds damaged and overwritten files, what the server tells you of the maintenance, and what to do about damage. |
 | [Restore and recover](restore.md) | Restoring an asset in place, downloading a snapshot, and rebuilding a lost server with `elpan-restore`, which needs a free license slot first. |
 
 ## Where to manage them
